@@ -1,0 +1,3140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="terracotta">
+  <title>胡志明市美食旅遊全攻略｜五大地理分區 44 家精選餐廳與咖啡館</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      /* Palette — Terracotta Sunlit Plaster & Courtyard Clay */
+      --bg: #f9f3eb;
+      --surface: #fffbf6;
+      --surface-2: #f3e9dc;
+      --surface-3: #e8dac7;
+      --ink: #2a1d17;
+      --ink-2: #5c463c;
+      --ink-muted: #6f594e;
+      --accent: #b84a24;
+      --accent-dark: #943716;
+      --accent-contrast: #fffbf6;
+      --accent-soft: rgba(184, 74, 36, 0.12);
+      --accent-2: #8f6524;
+      --accent-2-soft: rgba(143, 101, 36, 0.13);
+      --tertiary: #1d6356;
+      --tertiary-container: #d8ebe6;
+      --on-tertiary-container: #124239;
+      --river-fill: #d8e5e2;
+      --river-stroke: #8fb4ac;
+      --map-land: #f4eadc;
+      --map-zone-1: rgba(184, 74, 36, 0.14);
+      --map-zone-2: rgba(143, 101, 36, 0.14);
+      --map-zone-3: rgba(29, 99, 86, 0.14);
+      --map-zone-4: rgba(148, 55, 22, 0.13);
+      --map-zone-5: rgba(92, 70, 60, 0.12);
+
+      /* Borders, Hairlines & Shadows */
+      --border: rgba(42, 29, 23, 0.12);
+      --border-strong: rgba(42, 29, 23, 0.24);
+      --brass-rule: linear-gradient(90deg, transparent, rgba(143, 101, 36, 0.45), transparent);
+      --shadow-card: 0 10px 28px -12px rgba(42, 29, 23, 0.13);
+      --shadow-float: 0 18px 40px -16px rgba(42, 29, 23, 0.20);
+      --focus-ring: 0 0 0 3px rgba(184, 74, 36, 0.28);
+
+      /* Semantic States */
+      --positive: #1d6356;
+      --warning: #9e6412;
+      --error: #b3382c;
+
+      /* Typography */
+      --font-headline: "Noto Serif TC", "Cormorant Garamond", Georgia, serif;
+      --font-display-latin: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+      --font-body: "Noto Sans TC", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.25rem;
+      --text-2xl: 1.5rem;
+      --text-3xl: clamp(1.85rem, 3vw, 2.35rem);
+      --text-4xl: clamp(2.1rem, 4.2vw, 3.15rem);
+
+      /* Spacing Scale */
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+
+      /* Radii & Motion */
+      --rounded-arch: 28px 28px 8px 8px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --radius-pill: 999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle warm lime-plaster grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle at 18% 12%, var(--accent-soft) 0%, transparent 42%),
+        radial-gradient(circle at 86% 24%, var(--accent-2-soft) 0%, transparent 38%);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-6) var(--space-12);
+    }
+
+    .min-w-0 {
+      min-width: 0;
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+
+    .hero-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-8);
+      align-items: end;
+      padding-bottom: var(--space-6);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--text-4xl);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: var(--space-2) 0 var(--space-3);
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      font-family: var(--font-display-latin);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 0 var(--space-1);
+    }
+
+    .hero-lede {
+      font-size: var(--text-base);
+      color: var(--ink-2);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .hero-stats-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      padding-right: var(--space-3);
+      border-right: 1px solid var(--border);
+    }
+
+    .hero-stat:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-headline);
+      font-size: var(--text-3xl);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-stat-label {
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Brass Diamond Rule */
+    .brass-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin: var(--space-4) 0 var(--space-6);
+    }
+
+    .brass-divider::before,
+    .brass-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-rule);
+    }
+
+    .brass-diamond {
+      color: var(--accent-2);
+      font-size: var(--text-xs);
+      line-height: 1;
+    }
+
+    /* 5 Geographical Regions — Terracotta Riad Arch Selector Grid */
+    .regions-section {
+      margin-bottom: var(--space-8);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .region-arches-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .region-arch-card {
+      appearance: none;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-5) var(--space-4) var(--space-4);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      position: relative;
+      transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), background-color 220ms var(--ease-out);
+    }
+
+    .region-arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-float);
+      background: var(--surface);
+    }
+
+    .region-arch-card:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .region-arch-card.is-active {
+      background: var(--surface-2);
+      box-shadow: 0 0 0 2px var(--accent), var(--shadow-float);
+    }
+
+    .region-arch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .region-code {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-pill);
+    }
+
+    .region-count {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+    }
+
+    .region-title {
+      font-family: var(--font-headline);
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--ink);
+      margin: var(--space-1) 0 0;
+      line-height: 1.3;
+    }
+
+    .region-vibe {
+      font-size: var(--text-xs);
+      color: var(--ink-2);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .region-transit {
+      margin-top: auto;
+      padding-top: var(--space-2);
+      border-top: 1px dashed var(--border);
+      font-size: var(--text-xs);
+      color: var(--tertiary);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    /* Controls & Filters Toolbar */
+    .filter-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-card);
+      margin-bottom: var(--space-6);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) auto;
+      gap: var(--space-4);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      min-width: 0;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--ink-2);
+      letter-spacing: 0.04em;
+    }
+
+    .text-input,
+    .select-input {
+      height: 44px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      padding: 0 var(--space-4);
+      transition: box-shadow 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .select-input {
+      padding-right: var(--space-8);
+    }
+
+    .text-input:focus-visible,
+    .select-input:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      background: var(--surface);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .toggle-chip {
+      height: 44px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-2);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .toggle-chip:hover {
+      background: var(--surface-2);
+    }
+
+    .toggle-chip:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .toggle-chip.is-active {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      box-shadow: 0 0 0 1px var(--tertiary);
+      font-weight: 600;
+    }
+
+    .category-pills-row {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border);
+    }
+
+    .cat-pill {
+      min-height: 44px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .cat-pill:hover {
+      background: var(--surface-3);
+    }
+
+    .cat-pill:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .cat-pill.is-active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Asymmetric Workspace: Map + Google Maps Inspector (Left) & Venue Directory (Right) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    .map-inspector-column {
+      position: sticky;
+      top: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      min-width: 0;
+    }
+
+    .schematic-map-card,
+    .gmaps-inspector-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+
+    .card-title-sm {
+      font-family: var(--font-headline);
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .mini-btn {
+      min-height: 36px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .mini-btn:hover {
+      background: var(--surface-3);
+    }
+
+    .mini-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .map-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .google-live-view {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      min-height: 420px;
+      padding: 10px;
+      background: var(--surface-2);
+    }
+    .google-live-panel { min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+    .google-live-label { font-size: var(--text-xs); font-weight: 700; color: var(--ink-2); }
+    .google-live-frame { display: block; width: 100%; height: 390px; border: 0; border-radius: var(--radius-md); background: var(--surface-3); }
+    @media (max-width: 640px) {
+      .google-live-view { grid-template-columns: minmax(0, 1fr); }
+      .google-live-frame { height: 300px; }
+    }
+
+    .map-pin-btn {
+      cursor: pointer;
+      transition: transform 180ms var(--ease-out);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .map-pin-btn:hover {
+      transform: scale(1.22);
+    }
+
+    .map-pin-btn:focus-visible {
+      outline: none;
+    }
+
+    .map-caption {
+      margin: var(--space-3) 0 0;
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border);
+      font-size: var(--text-xs);
+      color: var(--ink-2);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      display: inline-block;
+    }
+
+    .legend-dot--default { background: var(--accent-2); }
+    .legend-dot--michelin { background: var(--tertiary); }
+    .legend-dot--selected { background: var(--accent); }
+    .legend-dot--saved { background: var(--ink); }
+
+    /* Google Maps & Storefront Inspector */
+    .gmaps-inspector-card {
+      container-type: inline-size;
+    }
+
+    .inspector-banner-note {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent-2);
+      border-radius: var(--radius-sm);
+      padding: var(--space-3);
+      font-size: var(--text-xs);
+      color: var(--ink-2);
+      margin-bottom: var(--space-4);
+      line-height: 1.5;
+    }
+
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .inspector-zone {
+      font-size: var(--text-xs);
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin-top: var(--space-1);
+    }
+
+    .facade-visual-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+
+    .facade-box-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-2);
+    }
+
+    .facade-sketch-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: var(--space-3);
+      align-items: center;
+    }
+
+    .facade-sketch-svg {
+      width: 72px;
+      height: 64px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: var(--space-1);
+    }
+
+    .facade-text {
+      font-size: var(--text-sm);
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .gmaps-query-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    .gmaps-query-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: var(--space-1);
+    }
+
+    .gmaps-query-text {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink);
+      word-break: break-all;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .primary-cta-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-2);
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .primary-cta-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .primary-cta-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .copy-feedback {
+      margin-top: var(--space-2);
+      font-size: var(--text-xs);
+      color: var(--positive);
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Venue Directory Cards */
+    .directory-column {
+      min-width: 0;
+    }
+
+    .directory-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .results-count {
+      font-size: var(--text-sm);
+      color: var(--ink-2);
+      margin: 0;
+    }
+
+    .results-count strong {
+      color: var(--accent-dark);
+      font-family: var(--font-mono);
+    }
+
+    .venue-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: var(--space-5);
+      container-type: inline-size;
+    }
+
+    .venue-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background-color 200ms var(--ease-out);
+    }
+
+    .venue-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-float);
+    }
+
+    .venue-card.is-focused {
+      box-shadow: 0 0 0 2px var(--accent), var(--shadow-float);
+      background: var(--surface);
+    }
+
+    .venue-card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .badge-region {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--ink-2);
+    }
+
+    .badge-cat {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .badge-highlight {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-sm);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .venue-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+
+    .venue-name {
+      font-family: var(--font-headline);
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .venue-subzone {
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      margin: var(--space-1) 0 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .signature-box {
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      border-left: 3px solid var(--accent);
+    }
+
+    .signature-label {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin: 0 0 var(--space-1);
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .signature-text {
+      font-size: var(--text-sm);
+      color: var(--ink);
+      font-weight: 500;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .venue-desc {
+      font-size: var(--text-sm);
+      color: var(--ink-2);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .facade-inline {
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      font-size: var(--text-xs);
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .facade-inline-title {
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      margin-bottom: var(--space-1);
+    }
+
+    .venue-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border);
+    }
+
+    .venue-meta-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+
+    .venue-card-actions {
+      margin-top: auto;
+      padding-top: var(--space-3);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .btn-gmaps {
+      min-height: 44px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-1);
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .btn-gmaps:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-gmaps:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .btn-icon-action {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-2);
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-1);
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .btn-icon-action:hover {
+      background: var(--surface-2);
+    }
+
+    .btn-icon-action:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .btn-icon-action.is-saved {
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+      box-shadow: 0 0 0 1px var(--accent-2);
+    }
+
+    .btn-icon-action.is-visited {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+
+    /* Empty State */
+    .empty-state-box {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: var(--space-10) var(--space-6);
+      text-align: center;
+    }
+
+    .empty-state-title {
+      font-family: var(--font-headline);
+      font-size: var(--text-xl);
+      margin: 0 0 var(--space-2);
+      color: var(--ink);
+    }
+
+    .empty-state-desc {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin: 0 0 var(--space-4);
+    }
+
+    /* Saved Itinerary Planner Section */
+    .itinerary-section {
+      margin-top: var(--space-10);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-card);
+    }
+
+    .itinerary-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+
+    .itinerary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-3);
+    }
+
+    .btn-secondary:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .itinerary-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .itinerary-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .itinerary-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+
+    .itinerary-item-title {
+      font-family: var(--font-headline);
+      font-size: var(--text-base);
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* Practical Saigon Guide & Tips Section */
+    .tips-grid {
+      margin-top: var(--space-8);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+
+    .tip-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-card);
+    }
+
+    .tip-panel h3 {
+      font-family: var(--font-headline);
+      font-size: var(--text-xl);
+      font-weight: 700;
+      margin: 0 0 var(--space-3);
+      color: var(--ink);
+    }
+
+    .tip-list {
+      margin: 0;
+      padding-left: var(--space-5);
+      font-size: var(--text-sm);
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .footer-sources {
+      margin-top: var(--space-10);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--border);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .hero-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .region-arches-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .map-inspector-column {
+        position: static;
+      }
+      .tips-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-4) var(--space-4) var(--space-10);
+      }
+      .hero-stats-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-stat {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-right: 0;
+        padding-bottom: var(--space-2);
+      }
+      .hero-stat:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .region-arches-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .filter-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .venue-cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .venue-card-actions {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .btn-gmaps {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <div class="min-w-0">
+        <div class="eyebrow">Ho Chi Minh City Culinary Explorer · 2026</div>
+        <h1 class="hero-title">胡志明市美食旅遊全攻略：<em>Saigon</em> 五大地理分區地圖</h1>
+        <p class="hero-lede">
+          整合在地食客口袋名單、米其林必比登與指南推薦、老字號越式法包、素食花園與職人咖啡館。依濱城市場與第一郡、第三郡、第四郡、第五郡及機場沿線五大區域編排，每家皆附招牌必點、店面門面辨識指南與一鍵 Google Maps 定位查照。
+        </p>
+      </div>
+      <div class="hero-stats-panel" aria-label="資料庫統計概覽">
+        <div class="hero-stat">
+          <span class="hero-stat-num" id="stat-total-venues">44</span>
+          <span class="hero-stat-label">五大區精選食肆</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" id="stat-michelin-count">9</span>
+          <span class="hero-stat-label">米其林／必比登推薦</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num" id="stat-saved-count">0</span>
+          <span class="hero-stat-label">已收藏行程站點</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="brass-divider" aria-hidden="true">
+      <span class="brass-diamond">◆</span>
+    </div>
+
+    <!-- 5 Geographical Regions Section (Terracotta Riad Arches) -->
+    <section class="regions-section" aria-labelledby="regions-heading">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-heading" id="regions-heading">依五大地理分區探索西貢味道</h2>
+          <p class="section-subtitle">點擊任意分區拱卡即可切換地圖聚焦範圍與下方餐廳列表；再點一次可返回全胡志明市總覽。</p>
+        </div>
+        <button type="button" class="mini-btn" id="btn-reset-region" onclick="selectRegion('all')">
+          顯示全胡志明市 (44)
+        </button>
+      </div>
+      <div class="region-arches-grid" id="region-arches-grid"></div>
+    </section>
+
+    <!-- Search & Category Filter Toolbar -->
+    <section class="filter-toolbar" aria-label="美食篩選與搜尋工具列">
+      <div class="field-group">
+        <label class="field-label" for="search-input">搜尋店名、路名或招牌菜（如：蛋咖啡、鐵鍋、碎米飯、炒螺）</label>
+        <input type="search" id="search-input" class="text-input" placeholder="輸入關鍵字即時篩選..." oninput="handleSearchInput(this.value)">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="sort-select">排序方式</label>
+        <select id="sort-select" class="select-input" onchange="handleSortChange(this.value)">
+          <option value="region">依地理分區順序排列</option>
+          <option value="michelin">優先顯示米其林推薦</option>
+          <option value="name">依店家名稱排序</option>
+        </select>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="toggle-chip" id="chip-michelin" onclick="toggleMichelinOnly()" aria-pressed="false">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span>僅看米其林</span>
+        </button>
+        <button type="button" class="toggle-chip" id="chip-saved" onclick="toggleSavedOnly()" aria-pressed="false">
+          <i data-lucide="bookmark" aria-hidden="true"></i>
+          <span>只看已收藏</span>
+        </button>
+      </div>
+      <div class="category-pills-row" id="category-pills-row" role="group" aria-label="料理類型篩選"></div>
+    </section>
+
+    <!-- Main Explorer Workspace: Interactive Schematic Map & Storefront Google Maps Inspector + Venue Grid -->
+    <main class="workspace-grid">
+      <aside class="map-inspector-column" aria-label="互動地圖與店家實景定位面板">
+        <!-- Interactive Schematic Map -->
+        <section class="schematic-map-card">
+          <div class="card-top-bar">
+            <h2 class="card-title-sm" id="map-panel-title">五大美食分區相對位置示意圖</h2>
+            <button type="button" class="mini-btn" id="btn-map-zoom" onclick="toggleMapZoom()">
+              <i data-lucide="maximize-2" aria-hidden="true"></i>
+              <span id="zoom-btn-label">放大目前分區</span>
+            </button>
+          </div>
+          <div class="map-canvas-wrap">
+            <div class="google-live-view">
+              <div class="google-live-panel">
+                <span class="google-live-label">Google 地圖｜店家位置</span>
+                <iframe class="google-live-frame" id="google-live-map" title="Google 地圖店家位置" loading="eager" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+              <div class="google-live-panel">
+                <span class="google-live-label">Google 街景｜現場街道視角</span>
+                <iframe class="google-live-frame" id="google-live-streetview" title="Google 街景店家周邊實景" loading="eager" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+            </div>
+          </div>
+          <p class="map-caption" id="google-live-caption">
+            網頁開啟即載入目前選取店家的 Google 地圖與街景；切換餐廳或地區時，兩個畫面會同步更新。街景是否有影像，依 Google 該位置的實際涵蓋情況為準。
+          </p>
+        </section>
+
+        <!-- Google Maps & Storefront Facade Inspector -->
+        <section class="gmaps-inspector-card" id="gmaps-inspector" aria-live="polite">
+          <div class="card-top-bar">
+            <span class="eyebrow">Google Maps 定位與街景檢視面板</span>
+            <span class="region-code" id="inspector-region-tag">濱城與第一郡</span>
+          </div>
+          <div class="inspector-banner-note">
+            獨立離線檢視環境無法直接開啟外部網頁分頁；點擊下方按鈕即可<strong>一鍵複製 Google Maps 精準地標與門牌地址</strong>，貼入 Google Maps 立即觀看店家實景照片與 360° 街景。
+          </div>
+          <div class="inspector-header">
+            <div class="min-w-0">
+              <h3 class="inspector-title" id="inspector-name">請點選任一家餐廳</h3>
+              <div class="inspector-zone" id="inspector-subzone"></div>
+            </div>
+          </div>
+
+          <div class="facade-visual-box">
+            <div class="facade-box-header">
+              <i data-lucide="store" aria-hidden="true"></i>
+              <span>店面門面外觀與街景視覺亮點</span>
+            </div>
+            <div class="facade-sketch-row">
+              <svg class="facade-sketch-svg" id="inspector-facade-svg" viewBox="0 0 80 72" aria-hidden="true"></svg>
+              <p class="facade-text" id="inspector-facade-desc"></p>
+            </div>
+          </div>
+
+          <div class="gmaps-query-box">
+            <span class="gmaps-query-label">Google Maps 精準搜尋地標與地址（點擊複製）</span>
+            <p class="gmaps-query-text" id="inspector-gmaps-query"></p>
+          </div>
+
+          <button type="button" class="primary-cta-btn" id="btn-copy-gmaps" onclick="copyCurrentGoogleMapsQuery()">
+            <i data-lucide="map-pin" aria-hidden="true"></i>
+            <span>複製 Google Maps 定位地址（查看實景街景）</span>
+          </button>
+          <div class="copy-feedback" id="copy-feedback" role="status"></div>
+        </section>
+      </aside>
+
+      <!-- Directory Cards Column -->
+      <section class="directory-column" aria-label="餐廳與咖啡館名錄">
+        <div class="directory-status-bar">
+          <p class="results-count" id="results-count-text">目前顯示 <strong>44</strong> 家餐廳與咖啡館</p>
+          <button type="button" class="mini-btn" onclick="resetAllFilters()">清除所有篩選條件</button>
+        </div>
+        <div class="venue-cards-grid" id="venue-cards-grid"></div>
+      </section>
+    </main>
+
+    <!-- Saved Pocket Itinerary Planner -->
+    <section class="itinerary-section" id="itinerary-section" aria-labelledby="itinerary-heading">
+      <div class="itinerary-header">
+        <div>
+          <span class="eyebrow">My Saigon Food Route · 自動儲存進度</span>
+          <h2 class="section-heading" id="itinerary-heading">我的西貢美食口袋清單</h2>
+          <p class="section-subtitle" id="itinerary-summary-text">尚未收藏店家，點擊任一餐廳卡片的「收藏」即可編排專屬動線。</p>
+        </div>
+        <div class="itinerary-actions">
+          <button type="button" class="btn-secondary" onclick="exportItineraryTxt()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>匯出美食清單 (.txt)</span>
+          </button>
+          <button type="button" class="btn-secondary" onclick="clearItinerary()">
+            <i data-lucide="trash-2" aria-hidden="true"></i>
+            <span>清空清單</span>
+          </button>
+        </div>
+      </div>
+      <div class="itinerary-list" id="itinerary-list"></div>
+    </section>
+
+    <!-- Practical Tips, One-Day Route & Extended D7/Thao Dien Note -->
+    <section class="tips-grid" aria-label="胡志明市實用美食攻略">
+      <article class="tip-panel">
+        <h3>初次自由行點餐避雷小抄</h3>
+        <ul class="tip-list">
+          <li><strong>怕辣／怕香菜：</strong>法包、河粉與春捲常預設加入生辣椒與香菜，點餐前先請店家將辣醬另放或勿加香菜。</li>
+          <li><strong>不吃魚露／過敏：</strong>米線、煎餅與生春捲多附魚露蘸醬（常含花生碎），對花生或甲殼類過敏者請先確認。</li>
+          <li><strong>腸胃敏感建議：</strong>先從熱湯河粉、現烤豬排碎米飯、熱法包或現煎料理開始，路邊生菜與碎冰依狀況斟酌。</li>
+          <li><strong>現金與交通：</strong>多數街邊老攤與必比登小店（如 Ba Ghiền、Ốc Đào）僅收現金，建議備妥小額越南盾；跨區前往第四郡或第五郡可搭 Grab。</li>
+        </ul>
+      </article>
+      <article class="tip-panel">
+        <h3>濱城周邊一日美食黃金路線</h3>
+        <ul class="tip-list">
+          <li><strong>08:00 早餐：</strong>碎米飯（Cơm Tấm）或巷弄鐵板麵包（Hòa Mã / Dì Nữ）。</li>
+          <li><strong>10:00 咖啡：</strong>Yersin 巷弄北越蛋咖啡（Little Hanoi）或阮惠街咖啡公寓。</li>
+          <li><strong>12:00 午餐：</strong>濱城旁鐵鍋河粉（Phở Việt Nam）或張定街烤肉米線。</li>
+          <li><strong>15:00 下午茶：</strong>陳興道大道百香果凍甜湯（Ngọc Thạch Quán）消暑歇腳。</li>
+          <li><strong>18:00 晚餐：</strong>粉紅教堂旁越南煎餅（Bánh Xèo 46A）或胖媽廚房家常菜。</li>
+          <li><strong>20:00 宵夜：</strong>過橋到第四郡永慶海鮮街（Ốc Oanh）或范五老 24H 河粉。</li>
+        </ul>
+      </article>
+      <article class="tip-panel">
+        <h3>跨區延伸亮點（草田區 &amp; 第七郡）</h3>
+        <ul class="tip-list">
+          <li><strong>Veganizta – Tropical Eatery（第七郡）：</strong>Crescent Residence 1, 103 Tôn Dật Tiên, Tân Phú, Q7。主打東南亞本土食材創意純素料理與特色雞尾酒吧（週二至週日 11:00–14:00、17:00–21:00）。</li>
+          <li><strong>P'ti Saigon（草田 Thảo Điền）：</strong>52 Ngô Quang Huy, Thảo Điền, Thủ Đức。浪漫殖民風高級法式餐酒館，招牌章魚塔塔與威靈頓牛排。</li>
+          <li><strong>Cà Phê Cà Pháo（草田 Thảo Điền）：</strong>28 Thảo Điền, An Khánh。60 年代老西貢音樂主題咖啡廳，推薦咖啡凍椰奶咖啡與濃厚蛋咖啡。</li>
+          <li><strong>分店提示：</strong>Hum Vegetarian 與 Chay Garden 亦在草田設有分店，Hủ Tiếu Hồng Phát 於草田亦有據點，住第二郡一帶可就近造訪。</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="footer-sources">
+      <div>
+        <strong>資料來源整理：</strong>saigonexploration.com（Top 7 胡志明市素食餐廳）、Vietnam Airlines 旅遊指南（十大越南麵包店）、ít ít Việt Nam（濱城市場周邊散策）、Outo 奧拓自由行（胡志明必吃美食）、Lanytrip（2026–2027 胡志明市攻略）、VIETPIN（永慶海鮮街與米其林 5 家）、JUKSY 街星（職人私房咖啡館）、知新聞（Cơm Tấm Ba Ghiền 專訪）。
+      </div>
+      <div>價格、營業時間與米其林指南名單依各年度公布可能調整，出發前建議透過複製之 Google Maps 地標查核最新營業狀態。</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       1. REGIONS & CATEGORIES METADATA
+       ========================================================================= */
+    const REGIONS = [
+      {
+        id: `ben-thanh-d1`,
+        code: `區 01`,
+        name: `濱城市場與第一郡核心區`,
+        shortName: `濱城 & 第一郡`,
+        vibe: `步行散策密集圈：河粉、排隊法包、咖啡公寓、粉紅教堂與餐酒館全匯聚。`,
+        transit: `濱城市場步行 2–15 分鐘可達多數名店`,
+        bounds: { minLat: 10.764, maxLat: 10.794, minLng: 106.685, maxLng: 106.708 },
+        zoneCenter: { lat: 10.775, lng: 106.697 }
+      },
+      {
+        id: `district-3`,
+        code: `區 02`,
+        name: `第三郡人文與老字號街區`,
+        shortName: `第三郡`,
+        vibe: `觀光感較淡的生活街區：1958 鐵板法包、禪意素食庭院與必比登麵店。`,
+        transit: `距第一郡車程 5–12 分鐘，樹蔭林立好散步`,
+        bounds: { minLat: 10.766, maxLat: 10.791, minLng: 106.676, maxLng: 106.696 },
+        zoneCenter: { lat: 10.778, lng: 106.686 }
+      },
+      {
+        id: `district-4`,
+        code: `區 03`,
+        name: `第四郡海鮮夜市與巷弄小吃`,
+        shortName: `第四郡`,
+        vibe: `越夜越熱鬧的庶民島區：一公里永慶海鮮街、椰奶燉牛雜與炭烤法包。`,
+        transit: `從第一郡濱城搭 Grab 過橋約 15–25 分鐘`,
+        bounds: { minLat: 10.754, maxLat: 10.766, minLng: 106.698, maxLng: 106.713 },
+        zoneCenter: { lat: 10.759, lng: 106.705 }
+      },
+      {
+        id: `district-5`,
+        code: `區 04`,
+        name: `第五郡華人老街與西側食肆`,
+        shortName: `第五郡老街`,
+        vibe: `堤岸華人生活圈與西貢老國宅：70 年牛肉河粉、厚切碎米飯與燉牛腩。`,
+        transit: `適合安排老街與傳統市場半日尋味`,
+        bounds: { minLat: 10.751, maxLat: 10.768, minLng: 106.664, maxLng: 106.685 },
+        zoneCenter: { lat: 10.759, lng: 106.674 }
+      },
+      {
+        id: `airport-route`,
+        code: `區 05`,
+        name: `富潤、平盛與機場沿線`,
+        shortName: `機場沿線`,
+        vibe: `往返新山一國際機場必經動線：29 年必比登大豬排飯、活體蟹與辣烤法包。`,
+        transit: `新山一機場出發 10–20 分鐘車程順路必吃`,
+        bounds: { minLat: 10.788, maxLat: 10.816, minLng: 106.628, maxLng: 106.702 },
+        zoneCenter: { lat: 10.801, lng: 106.666 }
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: `all`, label: `全部料理` },
+      { id: `banh-mi`, label: `越式法包` },
+      { id: `pho-noodles`, label: `河粉與麵食` },
+      { id: `rice-plates`, label: `碎米與糯米飯` },
+      { id: `viet-classics`, label: `越式家常與煎餅` },
+      { id: `vegetarian`, label: `蔬食素食` },
+      { id: `seafood-bistro`, label: `海鮮與餐酒` },
+      { id: `cafe-dessert`, label: `咖啡與甜點` }
+    ];
+
+    /* =========================================================================
+       2. COMPLETE 44-VENUE DATASET (100% Grounded in User Sources)
+       ========================================================================= */
+    const VENUES = [
+      {
+        id: `huynh-hoa`,
+        name: `Bánh Mì Huỳnh Hoa（Huỳnh Hoa 越式法包）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・濱城商圈黎氏蓮街`,
+        category: `banh-mi`,
+        michelin: false,
+        badge: `35年排隊傳奇`,
+        signature: `豪華綜合法包（Bánh Mì Đặc Biệt）：塞滿 13 層越式豬火腿、熟火腿、烤豬肉、肉鬆、厚自製豬肝醬與鮮奶油。`,
+        description: `胡志明市最具代表性的越式法包名店，曾獲 MEX Conference 2025「Culinary Warrior」與《南華早報》讚譽。份量沉甸甸足以兩人分食，並貼心提供免費真空密封（室溫 5 小時）與冷凍包裝（保鮮 10 小時），方便旅人帶上飛機。`,
+        facade: `門市橫跨 26-30-32 號三個連通店面，精細分流現場外帶、外送與堂食區；透明玻璃櫃內堆疊如山的冷切肉與剛出爐麵包，店門口經常大排長龍，極易辨識。`,
+        facadeType: `shopfront`,
+        address: `26-30-32 Lê Thị Riêng, Phường Bến Thành, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `06:00 – 22:00`,
+        price: `35,000 – 73,000 VND (約 NT$80)`,
+        service: `堂食 / 外帶 / 免費真空密封`,
+        lat: 10.7709,
+        lng: 106.6924
+      },
+      {
+        id: `nhu-lan`,
+        name: `Bánh Mì Như Lan（Như Lan 老牌麵包）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・緊鄰阮惠步行街`,
+        category: `banh-mi`,
+        michelin: false,
+        badge: `40年老字號`,
+        signature: `傳統南越法包（烤豬肉、越式豬肉卷、燒肉與肉丸，佐家傳秘醬與辣勁十足自製辣椒醬）。`,
+        description: `擁有超過 40 年歷史的西貢經典品牌，每日以優質小麥粉烘焙出薄脆金黃、內裡柔軟的法棍，不走花俏融合路線，忠實呈現純粹均衡的傳統南越街頭法包風味。`,
+        facade: `坐落於繁華的咸宜大道 68 號，擁有寬敞顯眼的雙門面熟食麵包櫃檯，明亮燈箱招牌與玻璃櫥窗陳列琳瑯滿目的火腿熟食，店內附設室內座位區。`,
+        facadeType: `bakery`,
+        address: `68 Hàm Nghi, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `04:30 – 23:00`,
+        price: `5,000 – 40,000 VND`,
+        service: `堂食座位 / 快速外帶`,
+        lat: 10.7706,
+        lng: 106.7037
+      },
+      {
+        id: `banh-mi-37`,
+        name: `Bánh Mì 37（37 巷口炭烤肉丸法包）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・阮齋街小巷口`,
+        category: `banh-mi`,
+        michelin: false,
+        badge: `全球12大最佳街頭美食`,
+        signature: `炭火現烤手工豬肉丸法包（淋特製醬油、醃蘿蔔、黃瓜與辣椒）。`,
+        description: `經營 23 年的傳奇小攤，曾獲《Condé Nast Traveler》評選為全球 12 種最佳街頭美食之一。手工絞豬肉丸以秘製醬汁醃漬後在炭火上現烤，外皮焦香酥脆、內裡濕潤多汁，與酸甜醃菜形成強烈對比。`,
+        facade: `沒有固定店面或菜單，隱身在熱鬧阮齋街 39 號旁的小巷入口處；傍晚四點過後，只見一台不起眼的路邊推車旁炭火煙霧繚繞，圍滿等待現烤肉丸出爐的食客。`,
+        facadeType: `cart`,
+        address: `39 Nguyễn Trãi, Phường Phạm Ngũ Lão, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `16:00 – 21:00`,
+        price: `25,000 VND 起`,
+        service: `僅限外帶（路邊小推車）`,
+        lat: 10.7704,
+        lng: 106.6915
+      },
+      {
+        id: `pho-viet-nam`,
+        name: `Phở Việt Nam（鐵鍋牛肉河粉）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・濱城市場圓環旁`,
+        category: `pho-noodles`,
+        michelin: true,
+        badge: `米其林指南推薦`,
+        signature: `滾燙鐵鍋牛肉河粉（Phở Thố Đá）搭配香酥油條蘸湯吃。`,
+        description: `全越南極具特色的鐵鍋吃法！滾燙石鐵鍋牛骨高湯與生牛肉片、河粉、豆芽分開上桌，自己下鍋涮出最嫩熟度，不僅保溫到最後一口還可免費加湯。`,
+        facade: `距離濱城市場僅數步之遙，擁有寬敞明亮的雙層現代越式餐館門面，一樓入口處開放式備餐台隨時沸騰著大鍋高湯，營業至凌晨三點依舊燈火通明。`,
+        facadeType: `shopfront`,
+        address: `14 Phạm Hồng Thái, Phường Bến Thành, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `06:00 – 03:00`,
+        price: `約 NT$150 / 碗`,
+        service: `冷氣堂食 / 可免費加湯`,
+        lat: 10.7717,
+        lng: 106.6953
+      },
+      {
+        id: `bep-me-in`,
+        name: `Bếp Mẹ Ỉn（胖媽廚房越式家常菜）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・濱城北門對面巷弄`,
+        category: `viet-classics`,
+        michelin: true,
+        badge: `米其林必比登推介`,
+        signature: `越式家常菜托盤、海鮮煎餅、鮮蝦米紙春捲。`,
+        description: `能一次品嚐河粉、煎餅與春捲的道地越式家常餐廳，擺盤精緻且口味清爽不膩口、份量充足。晚餐時段常大排長龍建議預約（若偏好較強冷氣，可選擇阮太平分店）。`,
+        facade: `藏身黎聖宗街 136 號小巷內的懷舊殖民風老宅，牆面彩繪復古西貢生活壁畫，門廊懸掛暖黃色傳統燈籠配木質桌椅，像極了走進越南媽媽溫暖的家庭餐桌。`,
+        facadeType: `heritage`,
+        address: `136 Lê Thánh Tôn, Phường Bến Thành, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `10:30 – 22:30`,
+        price: `平價親民`,
+        service: `堂食（晚餐建議預約）`,
+        lat: 10.7734,
+        lng: 106.6974
+      },
+      {
+        id: `bun-moc-thanh-mai`,
+        name: `Bún Mọc Thanh Mai（越式豬肉丸米線）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・濱城西側張定街`,
+        category: `pho-noodles`,
+        michelin: false,
+        badge: `濱城早餐首選`,
+        signature: `越式豬肉丸米線（Bún Mọc）：豬肉甘甜濃縮於溫潤清湯中。`,
+        description: `在地人私房推薦的高 CP 值早餐店，環境特別注重清潔衛生，即便是第一次造訪越南的旅人也能安心走進來吃一碗清爽不油膩的熱湯米線。`,
+        facade: `位於濱城市場西側張定街 14 號的整潔亮麗店面，入口玻璃櫃整齊擺滿各種手工豬肉丸與越式火腿切片，室內桌椅乾淨明亮。`,
+        facadeType: `shopfront`,
+        address: `14 Trương Định, Phường Bến Thành, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `早午餐時段`,
+        price: `平價在地小吃`,
+        service: `堂食 / 外帶`,
+        lat: 10.7731,
+        lng: 106.6960
+      },
+      {
+        id: `ha-noi-quan`,
+        name: `Hà Nội Quán（正宗河內烤肉米線）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・濱城旁張定街`,
+        category: `pho-noodles`,
+        michelin: false,
+        badge: `濱城步行可達`,
+        signature: `經典河內炭烤肉米線（Bún Chả）：焦香炭烤肉片與肉丸浸入酸甜醬汁，佐大量新鮮香草。`,
+        description: `從濱城市場走路即可輕鬆抵達的正宗北越風味小館，炭火現烤帶迷人焦香的肉丸配清爽米線與香草，非常開胃解暑。`,
+        facade: `座落張定街 86 號的樸實整潔餐館，門口炭烤爐陣陣肉香四溢，招牌文字清晰，店內用餐空間乾淨舒適。`,
+        facadeType: `shopfront`,
+        address: `86 Trương Định, Phường Bến Thành, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `午晚餐時段`,
+        price: `平價在地小吃`,
+        service: `堂食 / 外帶`,
+        lat: 10.7751,
+        lng: 106.6943
+      },
+      {
+        id: `xoi-ga-number-one`,
+        name: `Xôi Gà Number One（雞肉糯米飯）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・濱城旁阮忠直街`,
+        category: `rice-plates`,
+        michelin: true,
+        badge: `米其林必比登推介`,
+        signature: `手撕雞腿肉糯米飯（加滷蛋、酥脆油蔥酥與特製肉汁）、甜玉米糯米飯。`,
+        description: `外表毫不起眼卻獲米其林必比登青睞的路邊攤傳奇！只專注販售雞肉與玉米兩款糯米飯，蒸得極其軟糯香 Q 的米粒吸飽肉汁香氣，份量剛好適合當散策點心（另於 64 Đặng Dung, Q1 設分攤）。`,
+        facade: `位於濱城市場東北側阮忠直街 15 號街邊的透明玻璃小推車，車內堆滿油亮金黃糯米與現撕雞腿肉絲，旁側擺設簡樸塑膠矮桌凳，滿溢街頭煙火氣。`,
+        facadeType: `cart`,
+        address: `15 Nguyễn Trung Trực, Phường Bến Thành, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `清晨至深夜`,
+        price: `約 NT$60 / 份`,
+        service: `街邊座位 / 外帶`,
+        lat: 10.7745,
+        lng: 106.6994
+      },
+      {
+        id: `bun-thit-nuong-ntt`,
+        name: `Bún Thịt Nướng Chả Giò（阮忠直烤肉米線）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・濱城旁阮忠直街`,
+        category: `pho-noodles`,
+        michelin: false,
+        badge: `消暑涼拌首選`,
+        signature: `炭烤豬肉炸春捲涼拌米線（Bún Thịt Nướng Chả Giò）佐生菜、碎花生與魚露醬。`,
+        description: `免喝熱湯流滿身汗的午間好選擇，碳烤焦香豬肉片搭配酥脆炸春捲與涼爽米線，酸甜魚露醬與花生碎提升香氣層次，清爽又有飽足感。`,
+        facade: `位於濱城市場步行圈阮忠直街旁的街角騎樓攤鋪，門口烤肉煙霧與炸鍋聲響熱鬧交織，午間常聚集在地上班族與外國旅客。`,
+        facadeType: `cart`,
+        address: `Nguyễn Trung Trực, Phường Bến Thành, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `午晚餐時段`,
+        price: `平價小吃`,
+        service: `堂食 / 外帶`,
+        lat: 10.7742,
+        lng: 106.6990
+      },
+      {
+        id: `banh-mi-chao-di-nu`,
+        name: `Bánh Mì Chảo Dì Nữ（街邊鐵盤早餐）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・濱城西北側小巷`,
+        category: `banh-mi`,
+        michelin: false,
+        badge: `西貢早晨日常`,
+        signature: `街邊肉蛋早餐鐵盤（滿滿餐肉、火腿、肝醬與半熟太陽蛋）配法棍與冰黑咖啡。`,
+        description: `想體驗在地居民晨間生活的絕佳去處，小小鐵盤滿載濃郁火腿肝醬與半熟蛋黃，沾上烤法棍再配一杯冰鎮越式黑咖啡，感受最慵懶真實的西貢早晨。`,
+        facade: `隱身在林蔭覆蓋的 Đặng Trần Côn 安靜街邊，沿著人行道一字排開不鏽鋼矮桌與低矮塑膠椅，清晨微風與街道早餐香氣迎面撲來。`,
+        facadeType: `cart`,
+        address: `2 Đặng Trần Côn, Phường Bến Thành, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `06:00 – 13:00`,
+        price: `平價街邊價`,
+        service: `人行道街席 / 外帶`,
+        lat: 10.7736,
+        lng: 106.6939
+      },
+      {
+        id: `an-cua-saigon`,
+        name: `An Cua Saigon（頂級鮮蟹海鮮餐廳）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・濱城北門黎聖宗街`,
+        category: `seafood-bistro`,
+        michelin: false,
+        badge: `濱城旁鮮蟹饗宴`,
+        signature: `精緻現烹螃蟹料理與多汁頂級海鮮佳餚。`,
+        description: `近期剛搬遷至濱城市場正附近的質感螃蟹專門店，交通無比便利，適合在一天充實的步行逛街後，坐下來吹冷氣悠閒大啖鮮美多汁的螃蟹料理。`,
+        facade: `位於黎聖宗街 196 號的摩登現代海鮮餐廳，門面極為潔淨明亮、玻璃落地窗透出精緻整潔的室內用餐空間，毫無傳統海產攤的潮濕感。`,
+        facadeType: `shopfront`,
+        address: `196 Lê Thánh Tôn, Phường Bến Thành, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `午晚餐時段`,
+        price: `中高價位海鮮饗宴`,
+        service: `室內冷氣堂食`,
+        lat: 10.7728,
+        lng: 106.6968
+      },
+      {
+        id: `oc-dao`,
+        name: `Ốc Đào（濱城巷弄熱炒螺類）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・濱城附近巷弄`,
+        category: `seafood-bistro`,
+        michelin: false,
+        badge: `僅收現金・在地海味`,
+        signature: `各式海螺、脆口花枝嘴、蒜香奶油炒海鮮。`,
+        description: `若擔心第四郡距離較遠，躲在濱城市場附近巷子裡的 Ốc Đào 菜色水準不相上下！蒜香奶油與各式海螺炒得香辣夠味，需特別注意店內僅接受現金付款。`,
+        facade: `藏身在阮齋街 212B 巷弄內的半露天騎樓海產店，門前不鏽鋼料理台擺滿新鮮待炒的貝類海螺，夜晚鍋氣火光四射、桌椅延伸至巷弄邊。`,
+        facadeType: `cart`,
+        address: `212B/C79 Nguyễn Trãi, Phường Nguyễn Cư Trinh, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `午間至深夜`,
+        price: `平價至中等（只收現金）`,
+        service: `巷弄騎樓堂食`,
+        lat: 10.7669,
+        lng: 106.6878
+      },
+      {
+        id: `two-eleven-coffee`,
+        name: `Two Eleven Coffee & More（巷弄咖啡早午餐）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・濱城南側巷弄`,
+        category: `cafe-dessert`,
+        michelin: false,
+        badge: `濱城旁隱藏版休憩站`,
+        signature: `外皮極脆鹹香越式法包（Bánh Mi）搭配道地越南咖啡。`,
+        description: `逛完熱鬧濱城市場後歇腳的好地方！除了店員笑容親切與寧靜空間讓人徹底放鬆，他們家現烤法包與特調醬料的鹹香平衡也令人驚艷。`,
+        facade: `藏身 Lê Thị Hồng Gấm 街 55/11 靜謐小巷弄內的精緻小館，門面低調柔和且綠意點綴，避開馬路車潮喧囂，適合悠閒早午餐或午後放空。`,
+        facadeType: `cafe`,
+        address: `55/11 Lê Thị Hồng Gấm, Phường Nguyễn Thái Bình, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `白天至傍晚`,
+        price: `親民咖啡價`,
+        service: `室內冷氣堂食 / 外帶`,
+        lat: 10.7690,
+        lng: 106.6989
+      },
+      {
+        id: `little-hanoi-egg-coffee`,
+        name: `Little Hanoi Egg Coffee（Yersin 蛋咖啡）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・濱城南側 Yersin 街`,
+        category: `cafe-dessert`,
+        michelin: false,
+        badge: `正宗北越蛋咖啡必喝`,
+        signature: `經典熱／冰雞蛋咖啡（Cà Phê Trứng）、椰子冰沙咖啡、鋪滿新鮮芒果現烤吐司。`,
+        description: `榮登 Outo、ít ít 與 JUKSY 共同激推的蛋咖啡聖地！頂層蛋黃砂糖打發的奶泡如卡士達醬般絲滑紮實且毫無蛋腥味，與苦香黑咖啡完美融合，配上新鮮芒果吐司更是甜食控夢幻逸品。`,
+        facade: `隱身在 Yersin 街 119/5 巷內的溫馨復古木質老屋，保留老式木窗格與暖黃色室內燈光，推門而入散發濃濃懷舊文青木質調氣息。`,
+        facadeType: `cafe`,
+        address: `119/5 Yersin, Phường Phạm Ngũ Lão, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `07:00 – 21:00`,
+        price: `咖啡甜點平價`,
+        service: `復古木屋堂食`,
+        lat: 10.7684,
+        lng: 106.6967
+      },
+      {
+        id: `ngoc-thach-quan`,
+        name: `Ngọc Thạch Quán Q1（越式傳統甜湯 Chè）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・陳興道大道`,
+        category: `cafe-dessert`,
+        michelin: false,
+        badge: `盛夏消暑聖品`,
+        signature: `百香果凍 Chè、天然豆類軟 Q 果凍椰奶冰涼甜湯。`,
+        description: `在胡志明盛夏街頭漫步必吃的一碗越式冰甜湯「Chè」，繽紛天然豆類與濃郁椰奶瞬間驅散燥熱，尤其私房推薦口感高雅酸甜的「百香果凍 Chè」。`,
+        facade: `位於陳興道大道 57 號的明亮現代甜品鋪，大門透明冰櫃整齊擺滿五顏六色的天然配料與果凍，店內乾淨整潔且冷氣涼爽。`,
+        facadeType: `cafe`,
+        address: `57 Trần Hưng Đạo, Phường Nguyễn Thái Bình, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `白天至晚間`,
+        price: `平價甜品`,
+        service: `堂食 / 外帶`,
+        lat: 10.7688,
+        lng: 106.6976
+      },
+      {
+        id: `be-an-vegetarian`,
+        name: `Be An Vegetarian Bistro（西貢花園長壽素食）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・阮惠步行街西貢花園`,
+        category: `vegetarian`,
+        michelin: false,
+        badge: `無假肉純天然鮮味`,
+        signature: `「大地的糖果」天然蔬食料理，橫跨純正越南素菜、西式與融合亞洲菜餚。`,
+        description: `奉行現代長壽素食主義，堅決拒絕素料假肉、防腐劑與食用色素，透過廚師巧手讓蔬菜綻放出不輸葷食的天然「鮮味」，改變對素食單調的印象。`,
+        facade: `位於阮惠步行街黃金地段「西貢花園（Saigon Garden）」一樓，店面被滿牆熱帶植栽與落地玻璃環繞，遠離街頭喧囂、與自然綠意融為一體。`,
+        facadeType: `garden`,
+        address: `Saigon Garden 一樓, 99 Đ. Nguyễn Huệ, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `10:00 – 21:30`,
+        price: `精緻中價位`,
+        service: `堂食 (Tel: 028 3915 0098)`,
+        lat: 10.7731,
+        lng: 106.7042
+      },
+      {
+        id: `ca-phe-sai-gon-oi`,
+        name: `Cà Phê Sài Gòn Ơi（咖啡公寓 5 樓文青館）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・阮惠街咖啡公寓`,
+        category: `cafe-dessert`,
+        michelin: false,
+        badge: `必打卡陽台景觀`,
+        signature: `多款越式特調咖啡與每日手作甜點。`,
+        description: `造訪地標「咖啡公寓」的經典人氣首選，空間寬敞明亮且飲品甜點選擇豐富，適合逛街疲憊時上樓喝杯咖啡充飽電，再繼續接下來的市區行程。`,
+        facade: `位於阮惠步行街九層老集合住宅「咖啡公寓」5 樓，門口擺滿鮮綠盆栽第一眼即吸引目光，室內更擁有可俯瞰整條步行街景色的小陽台。`,
+        facadeType: `cafe`,
+        address: `5F, 42 Đ. Nguyễn Huệ (咖啡公寓), Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `07:00 – 22:00`,
+        price: `咖啡館價位`,
+        service: `陽台與室內堂食`,
+        lat: 10.7745,
+        lng: 106.7037
+      },
+      {
+        id: `nicotin-cafe-ii`,
+        name: `Nicotin Cafe II（咖啡公寓都會綠洲）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・阮惠街咖啡公寓`,
+        category: `cafe-dessert`,
+        michelin: false,
+        badge: `咖啡職人私房名單`,
+        signature: `鹹奶油咖啡（Salted Cream Coffee，厚實微鹹奶蓋與咖啡苦香平衡）、椰子咖啡冰沙。`,
+        description: `越南咖啡職人口袋名單中的都會叢林據點！招牌鹹奶油咖啡先迎來香濃微鹹奶蓋，隨即咖啡苦韻浮現完美中和甜膩；椰子咖啡冰沙質地濃郁甜美。`,
+        facade: `隱身歷史悠久的咖啡公寓內，極簡俐落的現代裝潢結合大量室內熱帶植栽與明亮落地窗，打造靜謐宜人的都會叢林落腳點。`,
+        facadeType: `cafe`,
+        address: `42 Đ. Nguyễn Huệ (咖啡公寓內), Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `白天至晚間`,
+        price: `咖啡館價位`,
+        service: `堂食`,
+        lat: 10.7746,
+        lng: 106.7039
+      },
+      {
+        id: `propaganda-bistro`,
+        name: `Propaganda Vietnamese Bistro（韓詮越式餐酒館）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・統一宮／紅教堂旁`,
+        category: `seafood-bistro`,
+        michelin: false,
+        badge: `超高 CP 值約會首選`,
+        signature: `精緻乾拌河粉（酸辣搭配微甜燒烤醬）、創意春捲與各式特調雞尾酒。`,
+        description: `氣氛極佳的時尚越式餐酒館，將越南街頭小吃以精緻擺盤呈現，份量足且價位驚喜（兩人點三菜加啤酒調酒仍不到台幣千元），是約會小酌的超值選擇。`,
+        facade: `面向綠樹成蔭的韓詮大道 21 號，開放式寬敞門面直接展示室內大膽飽滿的普普風宣傳海報壁畫（Pop Art）與古巴混合西貢的復古花磚空間。`,
+        facadeType: `heritage`,
+        address: `21 Đ. Hàn Thuyên, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `07:30 – 22:30`,
+        price: `高 CP 值餐酒價位`,
+        service: `堂食 / 酒吧`,
+        lat: 10.7793,
+        lng: 106.6986
+      },
+      {
+        id: `banh-xeo-46a`,
+        name: `Bánh Xèo 46A（粉紅教堂旁越南煎餅）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・粉紅大教堂旁`,
+        category: `viet-classics`,
+        michelin: true,
+        badge: `米其林必比登推介`,
+        signature: `鮮蝦豬肉越南煎餅（Bánh Xèo）：金黃椰香酥脆米餅包鮮蝦、豆芽，配生菜與魚露蒜辣醬。`,
+        description: `緊鄰粉紅大教堂的排隊老店，一份煎餅份量大到建議兩人分享；自己剝塊包入翠綠生菜葉沾蒜辣魚露醬，是胡志明最道地的南越庶民滋味（注意 14:00–16:00 午休）。`,
+        facade: `位於 Tân Định 巷弄內的老字號街邊名店，門口一排傳統炭火大圓平底鍋滋滋煎出金黃巨型煎餅，火光四射與堆疊如山的鮮綠生菜籃構成最生動的店景。`,
+        facadeType: `cart`,
+        address: `46A Đinh Công Tráng, Phường Tân Định, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `10:00 – 14:00；16:00 – 21:00`,
+        price: `約 NT$100 / 份`,
+        service: `堂食 / 排隊名店`,
+        lat: 10.7897,
+        lng: 106.6897
+      },
+      {
+        id: `om-eatery`,
+        name: `OM Eatery（粉紅教堂對面靜謐素食）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・粉紅大教堂正對面`,
+        category: `vegetarian`,
+        michelin: false,
+        badge: `多國融合素食`,
+        signature: `越式素煎餅 Bánh Xèo、Bánh Khọt、蘑菇火鍋、薑黃燜香蕉、松露湯與希臘水果塔。`,
+        description: `地理位置極佳（位於粉紅教堂對面、鄰近 Tân Định 市場），從越式傳統到歐亞素食料理一應俱全，親切店員還能為客人提供均衡營養的菜單搭配建議。`,
+        facade: `大門綠樹成蔭，室內柔和燈光映照在木材、藤條、赤土與石材等天然建材上，一踏入門便隔絕街頭繁雜，呈現淨化心靈的溫馨自然美學。`,
+        facadeType: `garden`,
+        address: `80 Đinh Công Tráng, Phường Tân Định, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `09:00 – 22:00`,
+        price: `中價位`,
+        service: `堂食 (Tel: 0938 923 330)`,
+        lat: 10.7892,
+        lng: 106.6901
+      },
+      {
+        id: `saveur-cafe`,
+        name: `Saveur Cafe（Tân Định 紙燈咖啡館）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・Tân Định 區`,
+        category: `cafe-dessert`,
+        michelin: false,
+        badge: `咖啡職人私房名單`,
+        signature: `椰子冷萃咖啡（天然椰子水配冷萃）、檸檬西西里特調、減糖版煉乳咖啡。`,
+        description: `主打質感現代職人調飲，捨棄厚重椰奶改用天然椰子水抹去冷萃苦澀，如美式咖啡般清爽甘甜；煉乳咖啡亦特意降糖，完整釋放越南咖啡豆本身的厚實香氣。`,
+        facade: `現代設計感十足的精品咖啡空間，天花垂掛野口勇（Isamu Noguchi）風格暖白紙燈，配合考究桌椅擺設與舒適戶外座位，營造高雅放鬆氛圍。`,
+        facadeType: `cafe`,
+        address: `11 Nguyễn Văn Nguyễn, Phường Tân Định, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `白天至晚間`,
+        price: `精品咖啡價位`,
+        service: `室內與戶外堂食`,
+        lat: 10.7915,
+        lng: 106.6889
+      },
+      {
+        id: `pho-quynh`,
+        name: `Phở Quỳnh（范五老街 24 小時河粉）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡・范五老背包客街`,
+        category: `pho-noodles`,
+        michelin: false,
+        badge: `24小時全年無休`,
+        signature: `全天候牛肉河粉、香料燉牛肉河粉（Bò Kho）。`,
+        description: `凌晨搭紅眼班機抵達或深夜逛完永慶海鮮街想暖胃時的 24 小時不打烊靠山！一樓感受街頭夜色（無冷氣），二樓備有涼爽冷氣客座區。`,
+        facade: `坐落於范五老街 323 號顯眼轉角的亮橘色雙層建築，夜間招牌亮度極高，一樓開放式大門與熱氣騰騰的煮麵攤一眼就能看到。`,
+        facadeType: `shopfront`,
+        address: `323 Phạm Ngũ Lão, Phường Phạm Ngũ Lão, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `24 小時營業（全年無休）`,
+        price: `平價至中等`,
+        service: `一樓通風 / 二樓冷氣堂食`,
+        lat: 10.7686,
+        lng: 106.6901
+      },
+      {
+        id: `cuc-gach-quan`,
+        name: `Cục Gạch Quán（法式老宅越式家常菜）`,
+        region: `ben-thanh-d1`,
+        subzone: `第一郡北側・近第1/3郡交界`,
+        category: `viet-classics`,
+        michelin: true,
+        badge: `米其林指南收錄`,
+        signature: `香茅炸豆腐、酥炸軟殼蟹、蒜香炒飯。`,
+        description: `名列米其林指南的西貢老宅家常菜殿堂，空間懷舊且料理講究手工原味。菜單以純文字為主無圖片，建議先記好想點的菜名（避開 12:00 與 18:00–20:00 尖峰較免久等）。`,
+        facade: `由法式殖民時期別墅精心改造，保留歲月感紅磚牆、古董木百葉窗與生機盎然的露天錦鯉小池庭院，門面低調卻宛如舊西貢電影場景。`,
+        facadeType: `heritage`,
+        address: `10 Đặng Tất, Phường Tân Định, Quận 1, Thành phố Hồ Chí Minh`,
+        hours: `午晚餐時段`,
+        price: `中高價位`,
+        service: `老宅堂食`,
+        lat: 10.7908,
+        lng: 106.6878
+      },
+
+      /* ================= REGION 2: DISTRICT 3 (9 venues) ================= */
+      {
+        id: `banh-mi-hoa-ma`,
+        name: `Bánh Mì Hòa Mã（1958 傳奇鐵板法包）`,
+        region: `district-3`,
+        subzone: `第三郡・高昇街 53 號巷旁`,
+        category: `banh-mi`,
+        michelin: false,
+        badge: `1958創立・西貢活歷史`,
+        signature: `鐵板法國麵包（Bánh Mì Chảo）：兩顆太陽蛋、火腿、烤肉桂豬肉、洋蔥、奶油與肝醬。`,
+        description: `創立於 1958 年、胡志明市最古老的傳奇法包老店之一！盤中刻意不預淋醬汁，讓客人品嚐肉桂豬肉與自製冷盤最原始的風味，再依喜好自行搭配桌上的醬油與胡椒鹽。`,
+        facade: `每日清晨六點在第三郡高昇街 53 號小巷旁準時開張，整條窄巷擺滿矮桌凳與滋滋作響的熱鐵鍋煎台，飄散奶油與肉脂的懷舊西貢晨香。`,
+        facadeType: `cart`,
+        address: `53 Cao Thắng, Phường 3, Quận 3, Thành phố Hồ Chí Minh`,
+        hours: `06:00 – 11:00`,
+        price: `10,000 – 60,000 VND`,
+        service: `巷弄早市堂食 / 外帶`,
+        lat: 10.7704,
+        lng: 106.6828
+      },
+      {
+        id: `banh-mi-chao-bue-due`,
+        name: `Bánh Mì Chảo Bê Đê（黎小姐公寓鐵板）`,
+        region: `district-3`,
+        subzone: `第三郡・阮善述老舊公寓巷內`,
+        category: `banh-mi`,
+        michelin: false,
+        badge: `老西貢巷弄人情味`,
+        signature: `豐盛雙蛋起司鐵板套餐（罐頭魚、融化起司、雙色雞蛋與黎女士特製雙重香腸）。`,
+        description: `老闆黎女士親切幽默，採用年輕食客發明的趣味蛋類點餐暱稱讓氛圍充滿歡笑；鐵盤上融化的起司配雙重特製香腸，風味對比且價格親民。`,
+        facade: `藏身於第三郡阮善述老舊公寓（Block E）213 號巷弄內的樸實街邊小攤，沒有華麗裝潢，卻有鄰里間最溫暖的問候與熱騰騰的鐵鍋香氣。`,
+        facadeType: `cart`,
+        address: `Block E, Hẻm 213 Nguyễn Thiện Thuật, Phường 1, Quận 3, Thành phố Hồ Chí Minh`,
+        hours: `06:00 – 13:00`,
+        price: `5,000 – 35,000 VND`,
+        service: `公寓巷弄堂食 / 外帶`,
+        lat: 10.7689,
+        lng: 106.6789
+      },
+      {
+        id: `hum-vegetarian`,
+        name: `Hum Vegetarian（Hum 歐風庭院素食）`,
+        region: `district-3`,
+        subzone: `第三郡・武文頻街`,
+        category: `vegetarian`,
+        michelin: false,
+        badge: `國際旅人最愛素食`,
+        signature: `鹽烤蠟南瓜、蒸豆腐、炒小白菜、香蕉花番茄醬、Quế Sơn 辣醬拌木薯河粉與各式素火鍋。`,
+        description: `深受西貢在地食客與外國遊客愛戴的指標性素食品牌，嚴選豆類、堅果、鮮花與水果烹製輕盈菜色，並以「尊如客，誠如家人」的細膩服務著稱（草田亦設分店）。`,
+        facade: `融合溫馨自然綠意與豪華美觀的歐式建築裝潢，既能讓獨行或情侶找到寧靜私密的角落，也具備足以舉辦大型聚會的優雅寬敞廳堂。`,
+        facadeType: `garden`,
+        address: `32 Võ Văn Tần, Phường 6, Quận 3, Thành phố Hồ Chí Minh`,
+        hours: `10:00 – 22:00`,
+        price: `中高價位`,
+        service: `堂食 (Tel: 0899 189 229)`,
+        lat: 10.7787,
+        lng: 106.6921
+      },
+      {
+        id: `chay-garden`,
+        name: `Chay Garden（禪意花園素食 & 咖啡）`,
+        region: `district-3`,
+        subzone: `第三郡・武文頻街`,
+        category: `vegetarian`,
+        michelin: false,
+        badge: `佛教簡約庭院`,
+        signature: `香蕉豆燜茄子、熟蔬菜佐鹹醬、河粉卷、板栗蘑菇奶油湯、栗子咖哩飯。`,
+        description: `將簡約純淨的佛教美學融入多國創意素食，從傳統越式家常菜到濃郁的板栗蘑菇湯皆講究香氣與細緻擺盤，讓人深刻記住純蔬菜的深度美味（草田 52 Xuân Thủy 亦有分店）。`,
+        facade: `藏身武文頻街 52 號的一方清涼綠洲，門口擁有一座綠植茂密的小花園，走入庭院即能感受到遠離車潮的祥和與靜謐。`,
+        facadeType: `garden`,
+        address: `52 Võ Văn Tần, Phường Võ Thị Sáu, Quận 3, Thành phố Hồ Chí Minh`,
+        hours: `10:00 – 22:00`,
+        price: `中價位`,
+        service: `堂食 (Tel: 0898 855 667)`,
+        lat: 10.7779,
+        lng: 106.6914
+      },
+      {
+        id: `bong-sung`,
+        name: `Bông Súng Vegetarian（創意蔬食餐廳）`,
+        region: `district-3`,
+        subzone: `第三郡・阮廷沼街`,
+        category: `vegetarian`,
+        michelin: false,
+        badge: `雙分店鄰近商圈`,
+        signature: `方形春捲、玻璃沙拉、酥脆炸豆腐、紅綠咖哩、椰子根蘑菇、菠蘿炒飯與蓮藕起司。`,
+        description: `擅長以質樸在地蔬菜與蓮藕、椰子根創作出令人驚豔的獨特菜餚，兼具安靜私人聚會與寬敞商務聚餐彈性（第3郡另於 4 Bà Huyện Thanh Quan 設有分店）。`,
+        facade: `以大量綠色植物與溫馨自然素材營造出舒適柔和的店面空間，鄰近第三郡旅遊與購物動線，一天任何時候都能輕鬆找個安靜角落用餐。`,
+        facadeType: `garden`,
+        address: `155 Nguyễn Đình Chiểu, Phường 6, Quận 3, Thành phố Hồ Chí Minh`,
+        hours: `午晚餐時段`,
+        price: `親民至中價位`,
+        service: `堂食 (Tel: 028 3636 4218)`,
+        lat: 10.7753,
+        lng: 106.6881
+      },
+      {
+        id: `hu-tieu-hong-phat`,
+        name: `Hủ Tiếu Hồng Phát（金邊南越粿條湯）`,
+        region: `district-3`,
+        subzone: `第三郡・武文頻街`,
+        category: `pho-noodles`,
+        michelin: true,
+        badge: `米其林必比登推介`,
+        signature: `豬骨湯底金邊粿條（Hủ Tiếu）、不加湯拌沙嗲的乾拌粿條。`,
+        description: `吃膩河粉後的必訪換口味首選！名列米其林必比登推介的金邊風味粿條老店，甘甜豬骨湯頭融合南越飲食特色，從清晨營業至晚間十點半，早晚餐都適合（草田另設分店）。`,
+        facade: `第三郡老字號越華食肆門面，店內懸掛傳統中越文對聯字畫與敞亮整潔卡座，餐檯乾淨俐落，翻桌迅速。`,
+        facadeType: `shopfront`,
+        address: `391 Võ Văn Tần, Phường 5, Quận 3, Thành phố Hồ Chí Minh`,
+        hours: `06:30 – 22:30`,
+        price: `平價至中價`,
+        service: `堂食 / 外帶`,
+        lat: 10.7720,
+        lng: 106.6854
+      },
+      {
+        id: `pho-mien-ga-ky-dong`,
+        name: `Phở Miến Gà Kỳ Đồng（第 3 區雞肉米線）`,
+        region: `district-3`,
+        subzone: `第三郡・Kỳ Đồng 街`,
+        category: `pho-noodles`,
+        michelin: true,
+        badge: `米其林必比登推介`,
+        signature: `雞腿米線（Miến Gà Đùi）配慢熬 3–4 小時金黃清雞骨湯。`,
+        description: `深獲在地家庭與食客喜愛的米其林必比登名店，雞骨與豬骨慢熬出的金黃清湯入口溫潤回甘，配 Q 彈米線與鮮嫩雞腿肉百吃不膩；早上去比較不用排隊。`,
+        facade: `位於第三郡 Kỳ Đồng 街寬敞通風的傳統大麵館，門口透明櫃掛滿油亮金黃全雞與熱氣翻騰大湯鍋，每天早晨都人聲鼎沸。`,
+        facadeType: `shopfront`,
+        address: `14/5Bis Kỳ Đồng, Phường 9, Quận 3, Thành phố Hồ Chí Minh`,
+        hours: `早午至晚間`,
+        price: `約 NT$100 / 碗`,
+        service: `堂食 / 外帶`,
+        lat: 10.7830,
+        lng: 106.6812
+      },
+      {
+        id: `noir-dining-dark`,
+        name: `Noir. Dining in the Dark（黑暗中用餐）`,
+        region: `district-3`,
+        subzone: `第三郡・二徵夫人街深巷`,
+        category: `seafood-bistro`,
+        michelin: false,
+        badge: `感官體驗・需預約`,
+        signature: `無視覺法式／東西方與素食驚喜套餐。`,
+        description: `胡志明市最知名的社會企業餐廳，由視障服務生帶領進入伸手不見五指的用餐空間，在剝奪視覺後，法式料理的香氣、質地與味道被成倍放大，適合紀念日體驗。`,
+        facade: `隱身在二徵夫人街 178/22 深巷內的優雅老洋房，入口以深沉沉穩色調與柔光迎賓，先行品茶適應後再步入神祕黑暗餐室。`,
+        facadeType: `heritage`,
+        address: `178/22 Hai Bà Trưng, Phường Đa Kao, Quận 1 / 3 交界`,
+        hours: `晚間時段（需提前訂位）`,
+        price: `約 NT$800 / 人`,
+        service: `預約制無視覺套餐`,
+        lat: 10.7875,
+        lng: 106.6928
+      },
+      {
+        id: `cafe-slow`,
+        name: `Café Slow（巷弄極簡職人咖啡館）`,
+        region: `district-3`,
+        subzone: `第三郡・黃靜果街靜巷`,
+        category: `cafe-dessert`,
+        michelin: false,
+        badge: `咖啡職人私房名單`,
+        signature: `奶油堅果韻味拿鐵（Latte）、百香果氣泡咖啡（Passion Fruit Espresso Tonic）。`,
+        description: `呼應「慢下來」生活態度，捨棄傳統浮誇裝飾而專注於現代精品萃取與特調；將西西里咖啡的檸檬改為熱帶百香果醬，與氣泡感及濃縮激盪出清涼夏日酸甜。`,
+        facade: `坐落於第三郡安靜巷弄內的現代極簡木質咖啡館，溫潤原木吧台搭配柔和自然窗光，沒有繁複裝飾卻能讓人徹底靜下心來品咖啡。`,
+        facadeType: `cafe`,
+        address: `27/63A Huỳnh Tịnh Của, Phường Võ Thị Sáu, Quận 3, Thành phố Hồ Chí Minh`,
+        hours: `白天至晚間`,
+        price: `精品咖啡價位`,
+        service: `室內堂食`,
+        lat: 10.7890,
+        lng: 106.6870
+      },
+
+      /* ================= REGION 3: DISTRICT 4 (3 venues) ================= */
+      {
+        id: `oc-oanh-vinh-khanh`,
+        name: `Ốc Oanh & 永慶海鮮街（Vĩnh Khánh 不夜城）`,
+        region: `district-4`,
+        subzone: `第四郡・永慶海鮮街核心段`,
+        category: `seafood-bistro`,
+        michelin: false,
+        badge: `一公里海鮮街代表`,
+        signature: `炭烤螺類（Ốc）、蒜香炒貝類、炒海鮮配冰鎮啤酒（建議先點烤／炒全熟品項）。`,
+        description: `第四郡永慶街是海鮮熱炒排滿將近一公里的在地不夜城，從第一郡搭 Grab 過橋約 15–25 分鐘（回程走到大馬路叫車更順）。點餐直接對著門口水槽「用手指挑食材 → 比劃烤或蒸做法」超方便！`,
+        facade: `整條街道兩旁擺滿密密麻麻塑膠矮凳，幾乎家家招牌都寫著「Ốc（螺）」。Ốc Oanh 店口架設壯觀的活螺貝水槽與滾燙熱炒鍋，傍晚六點後人潮沸騰、霓虹閃耀。`,
+        facadeType: `cart`,
+        address: `534 Vĩnh Khánh, Phường 8 (慶會坊), Quận 4, Thành phố Hồ Chí Minh`,
+        hours: `15:00 – 午夜前後（18:00–20:00 最擠）`,
+        price: `平價海鮮熱炒與啤酒`,
+        service: `街邊大排檔堂食`,
+        lat: 10.7615,
+        lng: 106.7026
+      },
+      {
+        id: `pha-lau-bo-co-thao`,
+        name: `Phá Lấu Bò Cô Thảo（椰奶牛雜麵包）`,
+        region: `district-4`,
+        subzone: `第四郡・Tôn Đản 市場旁巷弄`,
+        category: `viet-classics`,
+        michelin: false,
+        badge: `15年巷弄老味道`,
+        signature: `椰奶藥材慢燉牛雜湯（Phá Lấu Bò）配酥脆越南法包或泡麵、米粉。`,
+        description: `第四郡飄香 15 年的隱藏名攤，湯底融入肉桂、八角、東方香草與新鮮椰子水，把牛腸燉到極致軟嫩入味，撕塊法包沾著椰奶藥材湯吃讓人欲罷不能（含牛內臟，介意者請斟酌）。`,
+        facade: `樸實無華地藏身在 Tôn Đản 市場旁狹窄巷弄裡，門面低調卻總被坐在塑膠矮凳上捧碗沾麵包喝熱湯的熟客擠得水泄不通。`,
+        facadeType: `cart`,
+        address: `243/29G Tôn Đản, Phường 15, Quận 4, Thành phố Hồ Chí Minh`,
+        hours: `11:00 – 21:00`,
+        price: `3,000 – 35,000 VND`,
+        service: `巷弄矮凳堂食 / 外帶`,
+        lat: 10.7592,
+        lng: 106.7069
+      },
+      {
+        id: `banh-mi-suon-ba-huong`,
+        name: `Bánh Mì Sườn Bà Hường（炭烤排骨法包）`,
+        region: `district-4`,
+        subzone: `第四郡・阮神憲街`,
+        category: `banh-mi`,
+        michelin: false,
+        badge: `僅限外帶・靈魂秘醬`,
+        signature: `炭烤裡肌軟骨排骨配自製芥菜泡菜法包（Bánh Mì Sườn Sụn Cải Chua）、蔞葉烤牛肉法包（Bò Lá Lốt）。`,
+        description: `漫步第四郡阮神憲街很難抗拒的碳烤肉香！排骨與蔞葉包牛肉在秘製香料醃漬後用木炭烤熟，搭酸爽芥菜泡菜與數十年不變的靈魂醬汁，深受外國旅人盛讚。`,
+        facade: `緊挨著煙霧繚繞木炭烤爐的外帶專賣小鋪，一排排油亮排骨與蔞葉牛肉串在爐火上滋滋冒煙，是第四郡午後至深夜最誘人的街邊風景。`,
+        facadeType: `cart`,
+        address: `118B Nguyễn Thần Hiến, Phường 16, Quận 4, Thành phố Hồ Chí Minh`,
+        hours: `15:00 – 23:00`,
+        price: `35,000 – 60,000 VND`,
+        service: `僅限外帶`,
+        lat: 10.7574,
+        lng: 106.7082
+      },
+
+      /* ================= REGION 4: DISTRICT 5 (3 venues) ================= */
+      {
+        id: `pho-le`,
+        name: `Phở Lệ（錦麗河粉 — 70 年南部河粉老店）`,
+        region: `district-5`,
+        subzone: `第五郡華人區・阮廌街本店`,
+        category: `pho-noodles`,
+        michelin: true,
+        badge: `米其林必比登推介`,
+        signature: `綜合牛肉河粉（Phở Bò Tổng Hợp：生牛肉、燉牛肉、牛筋一次到位），配油條泡湯吃。`,
+        description: `第五郡超過 70 年歷史的南越牛肉河粉傳奇，湯頭清澈微甜且牛骨香濃，早上即大排長龍（請認明阮廌街 413-415 號本店以免誤去同名分店；店內偏熱建議早晨前往）。`,
+        facade: `第五郡老街區最具氣勢的傳統食肆門面，懸掛醒目黃底紅字「錦麗」大招牌，門口玻璃備餐櫃掛滿新鮮大塊牛肉與滾燙湯鍋。`,
+        facadeType: `shopfront`,
+        address: `413-415 Nguyễn Trãi, Phường 7, Quận 5, Thành phố Hồ Chí Minh`,
+        hours: `06:00 – 01:00`,
+        price: `約 NT$120 / 碗`,
+        service: `堂食 / 外帶（認明阮廌街本店）`,
+        lat: 10.7556,
+        lng: 106.6708
+      },
+      {
+        id: `com-tam-sa-bi-chuong`,
+        name: `Cơm Tấm Sà Bì Chưởng（第五郡人氣碎米飯）`,
+        region: `district-5`,
+        subzone: `第五郡・陳平重街`,
+        category: `rice-plates`,
+        michelin: false,
+        badge: `胡志明 TOP 1 入門`,
+        signature: `炭烤厚切豬排碎米飯（Cơm Tấm）配太陽蛋與特製魚露醬。`,
+        description: `最不容易踩雷的胡志明入門第一餐！香味逼人的炭烤大豬排搭配淋上甜鹹魚露醬的鬆軟碎米飯，對台灣旅人而言極易入口且極具南越日常特色。`,
+        facade: `位於第五郡陳平重街 179 號的摩登整潔餐廳，明亮玻璃門面搭配涼爽冷氣空間與透明出餐動線，徹底顛覆傳統路邊碎米飯店的油煙感。`,
+        facadeType: `shopfront`,
+        address: `179 Trần Bình Trọng, Phường 3, Quận 5, Thành phố Hồ Chí Minh`,
+        hours: `早午晚餐時段`,
+        price: `親民餐廳價`,
+        service: `冷氣堂食 / 外帶`,
+        lat: 10.7575,
+        lng: 106.6805
+      },
+      {
+        id: `bo-kho-ganh-sai-gon`,
+        name: `Bò Kho Gánh Sài Gòn（椰奶燉牛肉老店）`,
+        region: `district-5`,
+        subzone: `第五／十郡交界・吳家自老國宅`,
+        category: `viet-classics`,
+        michelin: false,
+        badge: `在地老饕私房`,
+        signature: `椰奶燉軟嫩牛腩配法國麵包、新鮮椰殼裝椰子冰淇淋撒玉米粒。`,
+        description: `西貢老城區人氣街坊老店，牛腩在濃郁椰奶香料裡燉得入口即化，拿法棍蘸湯吃超級涮嘴；飯後絕不可錯過裝在椰子殼裡、撒滿玉米粒的清甜椰子冰淇淋！`,
+        facade: `隱身於復古 Ngô Gia Tự 集合住宅一樓騎樓下，紅磚水泥老廊柱旁架設滾沸大燉鍋與剖椰子殼甜品推車，洋溢滿滿西貢老國宅鄰里生活感。`,
+        facadeType: `heritage`,
+        address: `Lô H/029 Chung cư Ngô Gia Tự, Đ. Sư Vạn Hạnh, Phường 2, Quận 10`,
+        hours: `06:00 – 12:00；14:00 – 21:30`,
+        price: `平價在地小吃`,
+        service: `騎樓堂食 / 外帶`,
+        lat: 10.7640,
+        lng: 106.6710
+      },
+
+      /* ================= REGION 5: AIRPORT ROUTE (5 venues) ================= */
+      {
+        id: `com-tam-ba-ghien`,
+        name: `Cơm Tấm Ba Ghiền（傳香 29 年巨無霸豬排飯）`,
+        region: `airport-route`,
+        subzone: `富潤郡・往新山一機場順路必吃`,
+        category: `rice-plates`,
+        michelin: true,
+        badge: `唯一入選必比登烤豬排飯`,
+        signature: `400–600g 兩隻手掌大炭烤豬排碎米飯、混合拼盤（豬排＋豬皮絲＋蒸蛋餅）。`,
+        description: `創立於 1995 年、越南唯一連續入選米其林必比登的烤豬排碎米飯！第二代老闆堅守母親配方不開分店，手切厚肉排醃足 4–6 小時炭烤至多汁噴香，份量大到兩人分食剛剛好（往返機場最順路；僅收現金、尖峰併桌）。`,
+        facade: `富潤郡巷弄裡的熱血大店，門口架設三座冒著濃郁炭煙的大烤肉架與排隊外送騎士人龍，店內約 30 名員工全天候忙翻，香氣百米外即聞。`,
+        facadeType: `shopfront`,
+        address: `84 Đặng Văn Ngữ, Phường 10, Quận Phú Nhuận, Thành phố Hồ Chí Minh`,
+        hours: `07:30 – 21:30`,
+        price: `75,000 – 145,000 VND (約 NT$96–186)`,
+        service: `堂食（僅收現金，往返機場順路）`,
+        lat: 10.7931,
+        lng: 106.6714
+      },
+      {
+        id: `giang-ghe-tan-binh`,
+        name: `Giang Ghẹ Tân Bình（新平生猛梭子蟹）`,
+        region: `airport-route`,
+        subzone: `新平郡・緊鄰新山一機場`,
+        category: `seafood-bistro`,
+        michelin: false,
+        badge: `機場旁活體海鮮`,
+        signature: `現撈生猛梭子蟹（Ghẹ）、熱炒螺類與各式越式海鮮料理。`,
+        description: `緊鄰新山一國際機場的超大型生猛海鮮聚餐地標，適合三五好友或家庭在抵達或離境前點滿一桌肥美活蟹與熱炒海產痛快開吃。`,
+        facade: `氣勢驚人的街邊海鮮大排檔，門口整排大型透明玻璃水族箱如海鮮超市般一字排開，客人可親自挑選生猛蟹貝現場烹調。`,
+        facadeType: `shopfront`,
+        address: `680 Trường Chinh, Phường 15, Quận Tân Bình, Thành phố Hồ Chí Minh`,
+        hours: `10:00 – 23:00`,
+        price: `依海鮮秤重計價`,
+        service: `大型室內／半露天堂食`,
+        lat: 10.8124,
+        lng: 106.6331
+      },
+      {
+        id: `here-and-now-veg`,
+        name: `Here & Now Vegetarian（富潤／平盛素食）`,
+        region: `airport-route`,
+        subzone: `富潤郡阮仲選街（近機場）& 平盛郡`,
+        category: `vegetarian`,
+        michelin: false,
+        badge: `古木露台佛教美學`,
+        signature: `泰式火鍋、蘑菇火鍋、藥材火鍋、葡萄柚沙拉、菠菜炒飯與蘑菇春捲。`,
+        description: `榮譽佛教風格高級素食餐廳，富潤郡分店年輕清新適合約會與小聚，平盛郡（74/1 Phạm Viết Chánh）分店大器適合家族聚會，兩店皆以新鮮蔬果熬出層次豐富的養生火鍋。`,
+        facade: `以古木建築打造的鄉村精緻空間，設有與大自然植栽和諧共存的開放露台，踏入瞬間便能感受柔和愉悅的寧靜氣息。`,
+        facadeType: `garden`,
+        address: `220/12 Nguyễn Trọng Tuyển, Phường 8, Phú Nhuận（另設 74/1 Phạm Viết Chánh, Bình Thạnh）`,
+        hours: `10:00 – 14:00；17:00 – 21:00`,
+        price: `中價位`,
+        service: `堂食 (Tel: 0286 292 6669 / 0282 253 8183)`,
+        lat: 10.7990,
+        lng: 106.6725
+      },
+      {
+        id: `banh-mi-co-lanh`,
+        name: `Bánh Mì Cô Lành（炭烤鹹蛋肉丸牛排法包）`,
+        region: `airport-route`,
+        subzone: `平盛郡・胡春香街`,
+        category: `banh-mi`,
+        michelin: false,
+        badge: `僅限外帶・鹹蛋黃驚喜`,
+        signature: `炭火烤牛肉丸法包（特調塞入鹹蛋黃的肉丸）、豬皮絲炒米粉法包（Bánh Mì Bì）。`,
+        description: `平盛郡在地人最愛的炭烤法包名攤！家庭秘方醃製的牛肉丸用炭火烤至金黃酥脆、煙燻味濃，更令人驚豔的是肉丸裡包裹著鹹蛋黃，搭著嚼勁十足的豬皮絲法包超過癮。`,
+        facade: `平盛郡街邊簡潔明亮的外帶專用小攤，碳烤爐旁玻璃櫃整齊排著包餡肉丸、香脆豬皮絲與剛出爐麵包，從清晨便有街坊排隊外帶。`,
+        facadeType: `cart`,
+        address: `6 Hồ Xuân Hương, Phường 14, Quận Bình Thạnh, Thành phố Hồ Chí Minh`,
+        hours: `06:00 – 19:30`,
+        price: `13,000 – 40,000 VND`,
+        service: `僅限外帶`,
+        lat: 10.8053,
+        lng: 106.6952
+      },
+      {
+        id: `banh-mi-nuong-ot-do`,
+        name: `Bánh Mì Nướng Ớt Đỏ（辣鹽炭烤法包）`,
+        region: `airport-route`,
+        subzone: `新富郡・機場西側生活圈`,
+        category: `banh-mi`,
+        michelin: false,
+        badge: `僅限外帶・超值 2 萬盾`,
+        signature: `紅辣椒鹽炭烤法包（Bánh Mì Nướng Muối Ớt），疊放芝麻豬肉、香腸、肉餅、起司、蔥油與鵪鶉蛋。`,
+        description: `經營約 10 年的平價炭烤法包名店！與傳統法包最大不同是將麵包刷滿辣鹽醬放上木炭烤得金黃焦香，再豪邁層層疊上香腸、起司與煎鵪鶉蛋，只需約兩萬越南盾便飽足過癮。`,
+        facade: `開放式透明街邊小攤區，食客可站在攤前全程欣賞整排法棍刷上火紅辣鹽醬並在炭網上炙烤翻面的視覺秀。`,
+        facadeType: `cart`,
+        address: `118 Trường Vĩnh Ký, Phường Tân Sơn Nhì, Quận Tân Phú, Thành phố Hồ Chí Minh`,
+        hours: `14:00 – 21:00`,
+        price: `約 20,000 VND`,
+        service: `僅限外帶`,
+        lat: 10.7936,
+        lng: 106.6345
+      }
+    ];
+
+    /* =========================================================================
+       3. APPLICATION STATE (Synced with notebookAppApi)
+       ========================================================================= */
+    const state = {
+      selectedRegion: `all`,
+      selectedCategory: `all`,
+      searchQuery: ``,
+      sortBy: `region`,
+      michelinOnly: false,
+      savedOnly: false,
+      zoomedToRegion: false,
+      focusedVenueId: `huynh-hoa`,
+      savedIds: [],
+      visitedIds: []
+    };
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          selectedRegion: state.selectedRegion,
+          selectedCategory: state.selectedCategory,
+          sortBy: state.sortBy,
+          michelinOnly: state.michelinOnly,
+          savedOnly: state.savedOnly,
+          focusedVenueId: state.focusedVenueId,
+          savedIds: state.savedIds,
+          visitedIds: state.visitedIds
+        });
+      } catch (err) {
+        console.warn(`State save skipped:`, err);
+      }
+    }
+
+    async function restoreState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === `object`) {
+          if (typeof saved.selectedRegion === `string`) state.selectedRegion = saved.selectedRegion;
+          if (typeof saved.selectedCategory === `string`) state.selectedCategory = saved.selectedCategory;
+          if (typeof saved.sortBy === `string`) state.sortBy = saved.sortBy;
+          if (typeof saved.michelinOnly === `boolean`) state.michelinOnly = saved.michelinOnly;
+          if (typeof saved.savedOnly === `boolean`) state.savedOnly = saved.savedOnly;
+          if (typeof saved.focusedVenueId === `string`) state.focusedVenueId = saved.focusedVenueId;
+          if (Array.isArray(saved.savedIds)) state.savedIds = saved.savedIds;
+          if (Array.isArray(saved.visitedIds)) state.visitedIds = saved.visitedIds;
+        }
+      } catch (err) {
+        console.warn(`State restore skipped:`, err);
+      }
+    }
+
+    /* =========================================================================
+       4. FILTERING & HELPERS
+       ========================================================================= */
+    function getRegionMeta(regionId) {
+      return REGIONS.find((r) => r.id === regionId) || REGIONS[0];
+    }
+
+    function getCategoryLabel(catId) {
+      const found = CATEGORIES.find((c) => c.id === catId);
+      return found ? found.label : catId;
+    }
+
+    function getFilteredVenues() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = VENUES.filter((v) => {
+        if (state.selectedRegion !== `all` && v.region !== state.selectedRegion) return false;
+        if (state.selectedCategory !== `all` && v.category !== state.selectedCategory) return false;
+        if (state.michelinOnly && !v.michelin) return false;
+        if (state.savedOnly && !state.savedIds.includes(v.id)) return false;
+        if (q) {
+          const hay = `${v.name} ${v.subzone} ${v.signature} ${v.description} ${v.address} ${v.facade} ${v.badge}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sortBy === `michelin`) {
+        list = [...list].sort((a, b) => Number(b.michelin) - Number(a.michelin));
+      } else if (state.sortBy === `name`) {
+        list = [...list].sort((a, b) => a.name.localeCompare(b.name, `zh-Hant`));
+      }
+      return list;
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* =========================================================================
+       5. SCHEMATIC CARTOGRAPHIC MAP RENDERING (Honest Geographic Schematic)
+       ========================================================================= */
+    const GLOBAL_BOUNDS = { minLat: 10.746, maxLat: 10.820, minLng: 106.622, maxLng: 106.716 };
+
+    function getActiveBounds() {
+      if (state.zoomedToRegion && state.selectedRegion !== `all`) {
+        const reg = getRegionMeta(state.selectedRegion);
+        return reg.bounds;
+      }
+      return GLOBAL_BOUNDS;
+    }
+
+    function projectCoord(lat, lng, bounds) {
+      const pad = 28;
+      const w = 460 - pad * 2;
+      const h = 360 - pad * 2;
+      const x = pad + ((lng - bounds.minLng) / (bounds.maxLng - bounds.minLng)) * w;
+      const y = pad + ((bounds.maxLat - lat) / (bounds.maxLat - bounds.minLat)) * h;
+      return { x, y };
+    }
+
+    function renderSchematicMap(filteredVenues) {
+      const group = document.getElementById(`map-viewport-group`);
+      if (!group) return;
+
+      const bounds = getActiveBounds();
+
+      // Saigon River & Ben Nghe Canal approximate real geographic curve
+      const riverPoints = [
+        [10.822, 106.706],
+        [10.805, 106.715],
+        [10.788, 106.710],
+        [10.774, 106.707],
+        [10.764, 106.710],
+        [10.748, 106.714]
+      ].map(([lat, lng]) => projectCoord(lat, lng, bounds));
+
+      const canalPoints = [
+        [10.768, 106.706],
+        [10.763, 106.696],
+        [10.753, 106.680],
+        [10.746, 106.662]
+      ].map(([lat, lng]) => projectCoord(lat, lng, bounds));
+
+      const riverPath = riverPoints.map((p, i) => `${i === 0 ? `M` : `L`} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(` `);
+      const canalPath = canalPoints.map((p, i) => `${i === 0 ? `M` : `L`} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(` `);
+
+      // Draw 5 region schematic zone bubbles
+      const zoneVisuals = [
+        { id: `ben-thanh-d1`, label: `1. 濱城 & 第一郡`, r: 52, fill: `var(--map-zone-1)` },
+        { id: `district-3`, label: `2. 第三郡`, r: 40, fill: `var(--map-zone-2)` },
+        { id: `district-4`, label: `3. 第四郡`, r: 30, fill: `var(--map-zone-3)` },
+        { id: `district-5`, label: `4. 第五郡老街`, r: 38, fill: `var(--map-zone-4)` },
+        { id: `airport-route`, label: `5. 機場沿線`, r: 46, fill: `var(--map-zone-5)` }
+      ];
+
+      let svgHtml = ``;
+
+      // Zone soft halos
+      zoneVisuals.forEach((zv) => {
+        const reg = getRegionMeta(zv.id);
+        const pos = projectCoord(reg.zoneCenter.lat, reg.zoneCenter.lng, bounds);
+        const radius = state.zoomedToRegion && state.selectedRegion === zv.id ? zv.r * 1.9 : zv.r;
+        const activeStroke = state.selectedRegion === zv.id ? `var(--accent)` : `var(--border-strong)`;
+        const strokeWidth = state.selectedRegion === zv.id ? `1.6` : `1`;
+        svgHtml += `
+          <g class="map-zone-group" style="cursor:pointer" onclick="selectRegion('${zv.id}')">
+            <circle cx="${pos.x.toFixed(1)}" cy="${pos.y.toFixed(1)}" r="${radius}" fill="${zv.fill}" stroke="${activeStroke}" stroke-width="${strokeWidth}" stroke-dasharray="4 3" />
+            <text x="${pos.x.toFixed(1)}" y="${(pos.y - radius - 5).toFixed(1)}" text-anchor="middle" fill="var(--ink-2)" font-size="10" font-weight="700" font-family="var(--font-body)">${zv.label}</text>
+          </g>
+        `;
+      });
+
+      // Rivers
+      svgHtml += `<path d="${riverPath}" fill="none" stroke="var(--river-fill)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />`;
+      svgHtml += `<path d="${riverPath}" fill="none" stroke="var(--river-stroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />`;
+      svgHtml += `<path d="${canalPath}" fill="none" stroke="var(--river-fill)" stroke-width="7" stroke-linecap="round" />`;
+      svgHtml += `<path d="${canalPath}" fill="none" stroke="var(--river-stroke)" stroke-width="1.3" stroke-linecap="round" />`;
+
+      // Key Landmarks: Airport & Ben Thanh Market
+      const airportPt = projectCoord(10.818, 106.652, bounds);
+      const benThanhPt = projectCoord(10.7725, 106.6980, bounds);
+
+      svgHtml += `
+        <g aria-hidden="true">
+          <rect x="${(airportPt.x - 44).toFixed(1)}" y="${(airportPt.y - 10).toFixed(1)}" width="88" height="20" rx="4" fill="var(--surface)" stroke="var(--border-strong)" />
+          <text x="${airportPt.x.toFixed(1)}" y="${(airportPt.y + 4).toFixed(1)}" text-anchor="middle" fill="var(--ink-2)" font-size="9" font-weight="600" font-family="var(--font-body)">✈ 新山一機場 SGN</text>
+          <polygon points="${benThanhPt.x.toFixed(1)},${(benThanhPt.y - 6).toFixed(1)} ${(benThanhPt.x + 5).toFixed(1)},${(benThanhPt.y + 4).toFixed(1)} ${(benThanhPt.x - 5).toFixed(1)},${(benThanhPt.y + 4).toFixed(1)}" fill="var(--accent-2)" />
+          <text x="${(benThanhPt.x + 8).toFixed(1)}" y="${(benThanhPt.y + 3).toFixed(1)}" fill="var(--accent-2)" font-size="9" font-weight="700" font-family="var(--font-body)">濱城市場</text>
+        </g>
+      `;
+
+      // Plot Filtered Venue Pins (draw non-focused first, focused on top)
+      const orderedPins = [...filteredVenues].sort((a, b) => {
+        if (a.id === state.focusedVenueId) return 1;
+        if (b.id === state.focusedVenueId) return -1;
+        return 0;
+      });
+
+      orderedPins.forEach((v) => {
+        const pt = projectCoord(v.lat, v.lng, bounds);
+        const isFocused = v.id === state.focusedVenueId;
+        const isSaved = state.savedIds.includes(v.id);
+        let fill = `var(--accent-2)`;
+        if (v.michelin) fill = `var(--tertiary)`;
+        if (isSaved) fill = `var(--ink)`;
+        if (isFocused) fill = `var(--accent)`;
+        const r = isFocused ? 7.5 : 5;
+
+        svgHtml += `
+          <g class="map-pin-btn" tabindex="0" role="button" aria-label="檢視 ${v.name}" onclick="focusVenue('${v.id}', false)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();focusVenue('${v.id}', false);}">
+            ${isFocused ? `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />` : ``}
+            <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="var(--surface)" stroke-width="1.6" />
+          </g>
+        `;
+      });
+
+      // Scale bar (2 km honest reference)
+      svgHtml += `
+        <g transform="translate(16, 336)" aria-hidden="true">
+          <rect x="-6" y="-12" width="84" height="22" rx="4" fill="var(--surface)" opacity="0.92" />
+          <line x1="0" y1="0" x2="54" y2="0" stroke="var(--ink)" stroke-width="1.8" />
+          <line x1="0" y1="-4" x2="0" y2="3" stroke="var(--ink)" stroke-width="1.5" />
+          <line x1="54" y1="-4" x2="54" y2="3" stroke="var(--ink)" stroke-width="1.5" />
+          <text x="60" y="3" fill="var(--ink-2)" font-size="9" font-family="var(--font-mono)">~2 km</text>
+        </g>
+      `;
+
+      group.innerHTML = svgHtml;
+    }
+
+    /* =========================================================================
+       6. FACADE ARCHITECTURAL VIGNETTE GENERATOR (Vector Illustration)
+       ========================================================================= */
+    function getFacadeSvgMarkup(facadeType) {
+      if (facadeType === `cart`) {
+        return `
+          <rect x="6" y="48" width="68" height="4" rx="2" fill="var(--border-strong)" />
+          <rect x="16" y="24" width="44" height="24" rx="3" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.8" />
+          <rect x="20" y="28" width="20" height="12" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+          <path d="M 12 24 L 64 24 L 60 15 L 16 15 Z" fill="var(--accent)" />
+          <circle cx="24" cy="52" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8" />
+          <circle cx="52" cy="52" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8" />
+          <path d="M 48 20 Q 50 13 54 10 M 54 20 Q 56 14 59 11" fill="none" stroke="var(--accent-2)" stroke-width="1.5" stroke-linecap="round" />
+        `;
+      }
+      if (facadeType === `garden`) {
+        return `
+          <path d="M 10 56 L 70 56" stroke="var(--border-strong)" stroke-width="2" />
+          <path d="M 22 56 L 22 24 Q 40 10 58 24 L 58 56 Z" fill="var(--surface-2)" stroke="var(--tertiary)" stroke-width="1.8" />
+          <path d="M 33 56 L 33 34 Q 40 28 47 34 L 47 56 Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+          <circle cx="16" cy="40" r="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.4" />
+          <circle cx="64" cy="38" r="9" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.4" />
+          <line x1="16" y1="48" x2="16" y2="56" stroke="var(--ink-2)" stroke-width="1.8" />
+          <line x1="64" y1="47" x2="64" y2="56" stroke="var(--ink-2)" stroke-width="1.8" />
+        `;
+      }
+      if (facadeType === `cafe`) {
+        return `
+          <rect x="14" y="16" width="52" height="42" rx="4" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.8" />
+          <rect x="20" y="24" width="22" height="22" rx="2" fill="var(--bg)" stroke="var(--accent-2)" stroke-width="1.4" />
+          <rect x="46" y="28" width="14" height="30" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" />
+          <path d="M 10 22 L 70 22 L 66 13 L 14 13 Z" fill="var(--accent-2)" />
+          <circle cx="31" cy="35" r="4" fill="var(--accent)" />
+        `;
+      }
+      if (facadeType === `heritage`) {
+        return `
+          <rect x="12" y="14" width="56" height="44" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.8" />
+          <path d="M 12 14 L 40 6 L 68 14 Z" fill="var(--accent)" />
+          <rect x="20" y="24" width="12" height="16" rx="6" fill="var(--bg)" stroke="var(--accent-2)" stroke-width="1.4" />
+          <rect x="48" y="24" width="12" height="16" rx="6" fill="var(--bg)" stroke="var(--accent-2)" stroke-width="1.4" />
+          <rect x="34" y="34" width="12" height="24" rx="6" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="1.4" />
+          <circle cx="40" cy="20" r="3" fill="var(--accent-2)" />
+        `;
+      }
+      return `
+        <rect x="12" y="14" width="56" height="44" rx="3" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.8" />
+        <rect x="18" y="18" width="44" height="9" rx="2" fill="var(--accent)" />
+        <rect x="18" y="32" width="24" height="18" rx="2" fill="var(--bg)" stroke="var(--ink-2)" stroke-width="1.4" />
+        <rect x="46" y="32" width="16" height="26" rx="2" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.4" />
+      `;
+    }
+
+    /* =========================================================================
+       7. RENDER SECTIONS
+       ========================================================================= */
+    function renderRegionArches() {
+      const container = document.getElementById(`region-arches-grid`);
+      if (!container) return;
+
+      container.innerHTML = REGIONS.map((reg) => {
+        const count = VENUES.filter((v) => v.region === reg.id).length;
+        const isActive = state.selectedRegion === reg.id;
+        return `
+          <button type="button" class="region-arch-card ${isActive ? `is-active` : ``}" onclick="selectRegion('${reg.id}')" aria-pressed="${isActive}">
+            <div class="region-arch-top">
+              <span class="region-code">${reg.code}</span>
+              <span class="region-count">${count} 家</span>
+            </div>
+            <h3 class="region-title">${reg.name}</h3>
+            <p class="region-vibe">${reg.vibe}</p>
+            <div class="region-transit">
+              <i data-lucide="navigation" aria-hidden="true"></i>
+              <span>${reg.transit}</span>
+            </div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById(`category-pills-row`);
+      if (!container) return;
+
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = state.selectedCategory === cat.id;
+        const count = cat.id === `all`
+          ? VENUES.length
+          : VENUES.filter((v) => v.category === cat.id).length;
+        return `
+          <button type="button" class="cat-pill ${isActive ? `is-active` : ``}" onclick="selectCategory('${cat.id}')" aria-pressed="${isActive}">
+            <span>${cat.label}</span>
+            <span>(${count})</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderGoogleMapsInspector() {
+      const venue = VENUES.find((v) => v.id === state.focusedVenueId) || VENUES[0];
+      if (!venue) return;
+
+      // Load live Google Maps and Street View immediately on page startup and
+      // refresh both embeds whenever the focused restaurant changes.
+      const mapFrame = document.getElementById(`google-live-map`);
+      const streetFrame = document.getElementById(`google-live-streetview`);
+      const lat = Number(venue.lat);
+      const lng = Number(venue.lng);
+      const placeQuery = `${venue.name.split(`（`)[0].trim()}, ${venue.address}, Ho Chi Minh City, Vietnam`;
+      if (mapFrame) mapFrame.src = `https://www.google.com/maps?q=${encodeURIComponent(placeQuery)}&z=16&output=embed`;
+      if (streetFrame) streetFrame.src = `https://www.google.com/maps?layer=c&cbll=${lat},${lng}&output=svembed`;
+      const liveCaption = document.getElementById(`google-live-caption`);
+      if (liveCaption) liveCaption.textContent = `目前顯示：${venue.name}｜${venue.address}。地圖與街景會隨選取店家同步切換；街景是否有影像，依 Google 該位置的實際涵蓋情況為準。`;
+
+      const reg = getRegionMeta(venue.region);
+      const nameEl = document.getElementById(`inspector-name`);
+      const subEl = document.getElementById(`inspector-subzone`);
+      const tagEl = document.getElementById(`inspector-region-tag`);
+      const facadeDescEl = document.getElementById(`inspector-facade-desc`);
+      const facadeSvgEl = document.getElementById(`inspector-facade-svg`);
+      const queryEl = document.getElementById(`inspector-gmaps-query`);
+
+      if (nameEl) nameEl.textContent = venue.name;
+      if (subEl) subEl.textContent = `${venue.subzone} · 營業時間 ${venue.hours}`;
+      if (tagEl) tagEl.textContent = reg.shortName;
+      if (facadeDescEl) facadeDescEl.textContent = venue.facade;
+      if (facadeSvgEl) facadeSvgEl.innerHTML = getFacadeSvgMarkup(venue.facadeType);
+      if (queryEl) queryEl.textContent = `${venue.name.split(`（`)[0].trim()}, ${venue.address}`;
+    }
+
+    function renderVenueGrid(filteredVenues) {
+      const grid = document.getElementById(`venue-cards-grid`);
+      const countEl = document.getElementById(`results-count-text`);
+      if (!grid) return;
+
+      if (countEl) {
+        const regionName = state.selectedRegion === `all` ? `全胡志明市五大區` : getRegionMeta(state.selectedRegion).name;
+        countEl.innerHTML = `目前於「${regionName}」顯示 <strong>${filteredVenues.length}</strong> 家精選餐廳與咖啡館`;
+      }
+
+      if (filteredVenues.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state-box">
+            <h3 class="empty-state-title">目前條件下找不到符合的店家</h3>
+            <p class="empty-state-desc">試著切換地理分區、取消「僅看米其林／已收藏」或清除搜尋關鍵字，即可瀏覽完整 44 家名錄。</p>
+            <button type="button" class="primary-cta-btn" style="max-width:240px;margin:0 auto;" onclick="resetAllFilters()">重設所有篩選條件</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filteredVenues.map((v) => {
+        const reg = getRegionMeta(v.region);
+        const isFocused = v.id === state.focusedVenueId;
+        const isSaved = state.savedIds.includes(v.id);
+        const isVisited = state.visitedIds.includes(v.id);
+
+        return `
+          <article class="venue-card ${isFocused ? `is-focused` : ``}" id="card-${v.id}">
+            <div class="venue-card-badges">
+              <span class="badge-region">${reg.shortName}</span>
+              <span class="badge-cat">${getCategoryLabel(v.category)}</span>
+              ${v.badge ? `<span class="badge-highlight">${v.badge}</span>` : ``}
+            </div>
+
+            <div class="venue-title-row">
+              <div class="min-w-0">
+                <h3 class="venue-name">${v.name}</h3>
+                <p class="venue-subzone">
+                  <i data-lucide="map-pin" aria-hidden="true"></i>
+                  <span>${v.subzone}</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="signature-box">
+              <p class="signature-label">
+                <i data-lucide="utensils" aria-hidden="true"></i>
+                <span>招牌必點推薦</span>
+              </p>
+              <p class="signature-text">${v.signature}</p>
+            </div>
+
+            <p class="venue-desc">${v.description}</p>
+
+            <div class="facade-inline">
+              <div class="facade-inline-title">
+                <i data-lucide="eye" aria-hidden="true"></i>
+                <span>店面門面與街景視覺亮點</span>
+              </div>
+              <div>${v.facade}</div>
+            </div>
+
+            <div class="venue-meta-list">
+              <div class="venue-meta-item">
+                <i data-lucide="clock" aria-hidden="true"></i>
+                <span>${v.hours} ｜ ${v.price}</span>
+              </div>
+              <div class="venue-meta-item">
+                <i data-lucide="compass" aria-hidden="true"></i>
+                <span>${v.address}</span>
+              </div>
+              <div class="venue-meta-item">
+                <i data-lucide="info" aria-hidden="true"></i>
+                <span>${v.service}</span>
+              </div>
+            </div>
+
+            <div class="venue-card-actions">
+              <button type="button" class="btn-gmaps" onclick="openGoogleMapsGuide('${v.id}')">
+                <i data-lucide="map" aria-hidden="true"></i>
+                <span>Google Maps 定位與街景指引</span>
+              </button>
+              <button type="button" class="btn-icon-action ${isSaved ? `is-saved` : ``}" onclick="toggleSaveVenue('${v.id}')" aria-pressed="${isSaved}" title="收藏至行程">
+                <i data-lucide="bookmark" aria-hidden="true"></i>
+                <span>${isSaved ? `已收藏` : `收藏`}</span>
+              </button>
+              <button type="button" class="btn-icon-action ${isVisited ? `is-visited` : ``}" onclick="toggleVisitedVenue('${v.id}')" aria-pressed="${isVisited}" title="標記為已吃過">
+                <i data-lucide="check" aria-hidden="true"></i>
+                <span>${isVisited ? `已吃` : `打卡`}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderItinerary() {
+      const listEl = document.getElementById(`itinerary-list`);
+      const summaryEl = document.getElementById(`itinerary-summary-text`);
+      const statSavedEl = document.getElementById(`stat-saved-count`);
+      if (!listEl || !summaryEl) return;
+
+      if (statSavedEl) statSavedEl.textContent = String(state.savedIds.length);
+
+      if (state.savedIds.length === 0) {
+        summaryEl.textContent = `尚未收藏任何餐廳；點擊上方任一卡片的「收藏」按鈕，即可依五大地理分區打造您的西貢必吃路線。`;
+        listEl.innerHTML = `
+          <div class="empty-state-box" style="padding:var(--space-6);">
+            <p class="empty-state-desc" style="margin:0;">口袋清單目前為空，先從「濱城與第一郡」挑選早餐法包或蛋咖啡加入吧！</p>
+          </div>
+        `;
+        return;
+      }
+
+      const savedVenues = VENUES.filter((v) => state.savedIds.includes(v.id));
+      const visitedCount = savedVenues.filter((v) => state.visitedIds.includes(v.id)).length;
+      summaryEl.textContent = `已收錄 ${savedVenues.length} 個站點（已完成 ${visitedCount} 家打卡），清單會自動保存於您的筆記中。`;
+
+      listEl.innerHTML = savedVenues.map((v) => {
+        const reg = getRegionMeta(v.region);
+        const isVisited = state.visitedIds.includes(v.id);
+        return `
+          <div class="itinerary-item">
+            <div class="itinerary-item-top">
+              <div>
+                <span class="badge-region">${reg.shortName}</span>
+                <h3 class="itinerary-item-title" style="margin-top:var(--space-2);">${v.name}</h3>
+              </div>
+              <button type="button" class="mini-btn" onclick="toggleSaveVenue('${v.id}')" aria-label="從清單移除 ${v.name}">移除</button>
+            </div>
+            <div style="font-size:var(--text-xs);color:var(--ink-2);">${v.address}</div>
+            <div style="font-size:var(--text-xs);color:var(--ink-muted);">營業：${v.hours} ｜ ${isVisited ? `✅ 已品嚐打卡` : `尚未造訪`}</div>
+            <div style="display:flex;gap:var(--space-2);margin-top:auto;padding-top:var(--space-2);">
+              <button type="button" class="mini-btn" onclick="openGoogleMapsGuide('${v.id}')">定位查看街景</button>
+              <button type="button" class="mini-btn" onclick="toggleVisitedVenue('${v.id}')">${isVisited ? `取消打卡` : `標記已吃`}</button>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function syncFilterControlsUI() {
+      const mChip = document.getElementById(`chip-michelin`);
+      const sChip = document.getElementById(`chip-saved`);
+      const sortSel = document.getElementById(`sort-select`);
+      const zoomLabel = document.getElementById(`zoom-btn-label`);
+      const mapTitle = document.getElementById(`map-panel-title`);
+
+      if (mChip) {
+        mChip.classList.toggle(`is-active`, state.michelinOnly);
+        mChip.setAttribute(`aria-pressed`, String(state.michelinOnly));
+      }
+      if (sChip) {
+        sChip.classList.toggle(`is-active`, state.savedOnly);
+        sChip.setAttribute(`aria-pressed`, String(state.savedOnly));
+      }
+      if (sortSel) sortSel.value = state.sortBy;
+      if (zoomLabel) zoomLabel.textContent = state.zoomedToRegion ? `顯示全胡志明市` : `放大目前分區`;
+      if (mapTitle) {
+        mapTitle.textContent = state.selectedRegion === `all`
+          ? `Google 地圖與街景即時檢視`
+          : `Google 地圖與街景：${getRegionMeta(state.selectedRegion).shortName}`;
+      }
+    }
+
+    function renderAll() {
+      const filtered = getFilteredVenues();
+      syncFilterControlsUI();
+      renderRegionArches();
+      renderCategoryPills();
+      renderSchematicMap(filtered);
+      renderGoogleMapsInspector();
+      renderVenueGrid(filtered);
+      renderItinerary();
+      refreshIcons();
+    }
+
+    /* =========================================================================
+       8. INTERACTIVE EVENT HANDLERS (Hoisted Function Declarations)
+       ========================================================================= */
+    function selectRegion(regionId) {
+      if (regionId !== `all` && state.selectedRegion === regionId) {
+        state.selectedRegion = `all`;
+        state.zoomedToRegion = false;
+      } else {
+        state.selectedRegion = regionId;
+        state.zoomedToRegion = regionId !== `all`;
+      }
+      const filtered = getFilteredVenues();
+      if (filtered.length > 0 && !filtered.some((v) => v.id === state.focusedVenueId)) {
+        state.focusedVenueId = filtered[0].id;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      const filtered = getFilteredVenues();
+      if (filtered.length > 0 && !filtered.some((v) => v.id === state.focusedVenueId)) {
+        state.focusedVenueId = filtered[0].id;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val || ``;
+      renderAll();
+    }
+
+    function handleSortChange(val) {
+      state.sortBy = val || `region`;
+      renderAll();
+      persistState();
+    }
+
+    function toggleMichelinOnly() {
+      state.michelinOnly = !state.michelinOnly;
+      renderAll();
+      persistState();
+    }
+
+    function toggleSavedOnly() {
+      state.savedOnly = !state.savedOnly;
+      renderAll();
+      persistState();
+    }
+
+    function toggleMapZoom() {
+      if (state.selectedRegion === `all`) {
+        const focused = VENUES.find((v) => v.id === state.focusedVenueId);
+        if (focused) {
+          state.selectedRegion = focused.region;
+          state.zoomedToRegion = true;
+        }
+      } else {
+        state.zoomedToRegion = !state.zoomedToRegion;
+      }
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      state.selectedRegion = `all`;
+      state.selectedCategory = `all`;
+      state.searchQuery = ``;
+      state.michelinOnly = false;
+      state.savedOnly = false;
+      state.zoomedToRegion = false;
+      const searchEl = document.getElementById(`search-input`);
+      if (searchEl) searchEl.value = ``;
+      renderAll();
+      persistState();
+    }
+
+    function focusVenue(venueId, scrollToCard) {
+      state.focusedVenueId = venueId;
+      renderAll();
+      persistState();
+      if (scrollToCard) {
+        const card = document.getElementById(`card-${venueId}`);
+        if (card) card.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function copyTextSafely(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(`copy`);
+      } catch (e) {
+        console.warn(`Clipboard fallback failed:`, e);
+      }
+      document.body.removeChild(ta);
+      return Promise.resolve();
+    }
+
+    function copyCurrentGoogleMapsQuery() {
+      const queryEl = document.getElementById(`inspector-gmaps-query`);
+      const feedbackEl = document.getElementById(`copy-feedback`);
+      if (!queryEl) return;
+      copyTextSafely(queryEl.textContent || ``).then(() => {
+        if (feedbackEl) {
+          feedbackEl.textContent = `✓ 已複製精準地址！請貼上 Google Maps 搜尋即可查看店家實景照片與街景。`;
+          setTimeout(() => {
+            if (feedbackEl) feedbackEl.textContent = ``;
+          }, 4200);
+        }
+      });
+    }
+
+    function openGoogleMapsGuide(venueId) {
+      state.focusedVenueId = venueId;
+      renderAll();
+      persistState();
+      const inspector = document.getElementById(`gmaps-inspector`);
+      if (inspector) inspector.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      copyCurrentGoogleMapsQuery();
+    }
+
+    function toggleSaveVenue(venueId) {
+      const idx = state.savedIds.indexOf(venueId);
+      if (idx >= 0) {
+        state.savedIds.splice(idx, 1);
+      } else {
+        state.savedIds.push(venueId);
+      }
+      renderAll();
+      persistState();
+    }
+
+    function toggleVisitedVenue(venueId) {
+      const idx = state.visitedIds.indexOf(venueId);
+      if (idx >= 0) {
+        state.visitedIds.splice(idx, 1);
+      } else {
+        state.visitedIds.push(venueId);
+      }
+      renderAll();
+      persistState();
+    }
+
+    function clearItinerary() {
+      state.savedIds = [];
+      state.visitedIds = [];
+      state.savedOnly = false;
+      renderAll();
+      persistState();
+    }
+
+    function exportItineraryTxt() {
+      const savedVenues = VENUES.filter((v) => state.savedIds.includes(v.id));
+      const exportList = savedVenues.length > 0 ? savedVenues : getFilteredVenues();
+      const header = savedVenues.length > 0
+        ? `我的胡志明市美食口袋清單 (${savedVenues.length} 家)`
+        : `胡志明市美食篩選列表 (${exportList.length} 家)`;
+
+      const lines = [
+        header,
+        `==================================================`,
+        ``
+      ];
+      exportList.forEach((v, i) => {
+        const reg = getRegionMeta(v.region);
+        lines.push(`${i + 1}. ${v.name} [${reg.shortName}]`);
+        lines.push(`   地址：${v.address}`);
+        lines.push(`   時間：${v.hours} ｜ 價位：${v.price}`);
+        lines.push(`   必點：${v.signature}`);
+        lines.push(`   門面：${v.facade}`);
+        lines.push(``);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `saigon-food-guide.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `saigon-food-guide.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    /* =========================================================================
+       9. INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      await restoreState();
+      const totalEl = document.getElementById(`stat-total-venues`);
+      const michelinEl = document.getElementById(`stat-michelin-count`);
+      if (totalEl) totalEl.textContent = String(VENUES.length);
+      if (michelinEl) michelinEl.textContent = String(VENUES.filter((v) => v.michelin).length);
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      initApp();
+    });
+  </script>
+</body>
+</html>
